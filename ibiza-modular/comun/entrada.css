@@ -1,0 +1,18 @@
+/* Aspecto común de la pantalla de entrada. Usa las variables de color y tamaño del tema de cada pantalla (--marca, --borde, --letra, --alto-boton…). */
+.entrada{display:flex;flex-direction:column;gap:14px;max-width:440px;margin:24px auto;padding:0 16px;font-size:var(--letra,15px)}
+.entrada h1{font-size:22px}
+.entrada p{margin:0}
+.entrada-form{display:flex;flex-direction:column;gap:12px}
+.entrada-pruebas{margin-top:12px;padding:12px;border:2px dashed var(--gris-borde,#5B6370);border-radius:12px}
+.entrada .campo{font-size:var(--letra,15px)}
+.entrada .campo input{min-height:var(--alto-boton,40px);font-size:var(--letra,15px)}
+.entrada .btn{min-height:var(--alto-boton,40px);font-size:15px}
+.entrada-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.entrada-nombre{width:100%;justify-content:flex-start;min-height:48px}
+.entrada-puntos{display:flex;gap:14px;justify-content:center;font-size:28px;color:var(--marca,#014397)}
+.entrada-quedan{text-align:center;font-weight:700;color:var(--pend,#6B3A00)}
+.entrada-teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.entrada-tecla{min-height:56px;font-size:22px}
+.entrada-tecla-txt{font-size:14px}
+.entrada-hola{font-size:20px;font-weight:700}
+.entrada .enlace{min-height:var(--alto-boton,40px);font-size:15px}

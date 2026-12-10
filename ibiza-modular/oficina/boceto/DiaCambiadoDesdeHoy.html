@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Cambios, llegando desde Hoy</title>
+<style>
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+body{margin:0;background:#FFFFFF}
+a{color:#014397}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 22px;border-radius:8px;font:700 17px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn-pri{background:#014397;color:#FFFFFF;border:2px solid #014397}
+.btn-sec{background:#FFFFFF;color:#014397;border:2px solid #014397}
+.btn-peligro{background:#FFFFFF;color:#9B1C1C;border:2px solid #9B1C1C}
+.nav{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;font-weight:700;font-size:14px;color:#014397;text-decoration:none;border:2px solid transparent;box-sizing:border-box}
+.nav:hover{border-color:#014397}
+.nav.on{background:#014397;color:#FFFFFF}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:#E6EEF8;color:#014397;font-size:13px;box-sizing:border-box}
+.nav.on .n{background:#FFFFFF}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 18px;border-radius:10px 10px 0 0;font:700 18px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;box-sizing:border-box}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.campo input,.campo textarea{min-height:40px;font:18px "DejaVu Sans",Verdana,sans-serif;padding:0 12px;border:2px solid #9AA3AF;border-radius:8px;box-sizing:border-box}
+.campo textarea{padding:12px}
+.caja{border-radius:10px;padding:18px}
+.et{font-size:13px;font-weight:700}
+
+.btn{min-height:40px;padding:0 16px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;gap:6px}
+.btn-peligro{background:#FFFFFF;color:#9B1C1C;border:2px solid #9B1C1C}
+.ico{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:19px;font-size:15px}
+.nav{min-height:38px;padding:0 12px;font-size:14px;gap:6px}
+.n{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:12px}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 8px;padding:2px 2px 12px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid #014397;border-radius:12px}
+.velo{position:fixed;inset:0;background:rgba(26,29,33,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:20}
+.modal{background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:20px 22px;width:560px;max-width:92vw;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.campo input,.campo textarea{min-height:38px;font:14px "DejaVu Sans",Verdana,sans-serif;padding:6px 10px;border:2px solid #9AA3AF;border-radius:8px;box-sizing:border-box}
+.nota-oficina{min-height:22px;padding:6px 10px;border:1px solid #C9CED6;border-radius:6px;font-size:14px;line-height:1.5;outline:none;white-space:pre-wrap}
+.nota-oficina:focus{border-color:#014397}
+.nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
+.et{font-size:13px;font-weight:700}
+</style>
+<script src="guardia.js"></script>
+</head>
+<body>
+<template id="plantilla">
+
+<div style="font-family:'DejaVu Sans',Verdana,sans-serif;font-size:15px;color:#1A1D21;background:#FFFFFF;min-height:100vh;box-sizing:border-box">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;border-bottom:3px solid #014397">
+<img src="../activos/logo-ibiza-modular.jpg" alt="Ibiza Modular" style="height:36px;width:auto">
+<nav aria-label="Secciones" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 640px">
+<a class="nav" href="Main.html">⌂ Hoy</a><a class="nav" href="Dia.html">Horas <span class="n">8</span></a><a class="nav on" href="DiaCambiado.html" aria-current="page">Cambios <span class="n">3</span></a><a class="nav" href="PorCompletar.html">Por completar <span class="n">3</span></a><a class="nav" href="Semana.html">Trabajadores</a><a class="nav" href="Obras.html">Obras</a><span style="flex:1 1 auto"></span><a class="nav" href="Material.html">Material <span class="n">3</span></a>
+</nav>
+</header>
+
+<main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+<sc-if value="{{ verVolver }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+<a class="btn btn-pri" href="Main.html" style="min-height:44px;font-size:15px;padding:0 24px;background:#B45309;border-color:#B45309">‹ Volver a Hoy</a>
+</div>
+</sc-if>
+
+<div>
+<h1 style="margin:0;font-size:22px">⇄ Cambios</h1>
+<p style="margin:6px 0 0;font-size:15px">Un trabajador propone cambiar algo que ya habías confirmado. Mira antes y lo que propone, y acéptalo o recházalo. Lo que se rectifica antes de que lo confirmes no sale aquí: sale en Horas, ya corregido.</p>
+</div>
+
+<div>
+<div role="tablist" aria-label="Cambios" class="tabs">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<button class="tab" type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.elegir }}" style="background:{{ t.bg }};color:{{ t.c }};border:{{ t.borde }};outline:{{ t.outline }}"><span aria-hidden="true">{{ t.marca }}</span>{{ t.nombre }}</button>
+</sc-for>
+</div>
+
+<section role="tabpanel" style="display:flex;flex-direction:column;gap:20px;padding:24px;border:2px solid #014397;border-radius:12px">
+
+<sc-if value="{{ verTeodoro }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+<h2 style="margin:0;font-size:22px">Pablo · martes 24</h2>
+<span style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:700;background:{{ rBg }};color:{{ rColor }}">{{ rEtiqueta }}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+<div class="caja" style="padding:0">
+<div class="et" style="color:#3D4451">{{ rAntesEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ rAntesTachado }}"><strong>8:00–17:30</strong> · Almacén Alfa</div>
+<div style="font-size:15px;color:#3D4451;margin-top:6px">9,5 h · con Mateo</div>
+<div style="font-size:13px;color:#3D4451;margin-top:10px">Lo confirmaste el miércoles 25 a las 9:10</div>
+</div>
+<div class="caja" style="padding:0">
+<div class="et" style="color:#014397">{{ rAhoraEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ rAhoraTachado }}"><strong>8:00–16:00</strong> · Almacén Alfa</div>
+<div style="font-size:15px;margin-top:6px"><strong>8 h</strong> · extra 0 · con Mateo</div>
+<div style="font-size:13px;color:#3D4451;margin-top:10px">Lo propuso Pablo el miércoles 25 a las 12:30 · <a href="#">ver el mensaje</a></div>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:15px;align-items:center">
+<strong>Qué cambia:</strong>
+<span style="padding:6px 12px;border-radius:8px;background:#E6EEF8;color:#014397">salida 17:30 → 16:00</span>
+<span style="padding:6px 12px;border-radius:8px;background:#E6EEF8;color:#014397">9,5 h → 8 h</span>
+<span style="padding:6px 12px;border-radius:8px;background:#FFF4E0;color:#6B3A00">la hoja de esta semana aún no ha salido: saldrá con lo que decidas</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7">
+<sc-if value="{{ rSinDecidir }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" type="button" onClick="{{ rAceptar }}" style="min-height:44px;font-size:15px;padding:0 20px">✓ Aceptar: pasa a 8 h</button><button class="btn btn-peligro" type="button" onClick="{{ rRechazar }}" style="min-height:44px;font-size:15px">✕ Rechazar: se queda en 9,5 h</button></sc-if>
+<sc-if value="{{ rDecidida }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#1B5E2F;font-weight:700">{{ rHecho }}</span></sc-if>
+<div style="flex:1 1 auto"></div>
+<button class="btn btn-sec" type="button" onClick="{{ abrirCorregir }}">Corregir</button>
+<button class="btn btn-peligro" type="button" onClick="{{ abrirRetirar }}">Quitar la confirmación</button>
+</div>
+
+<sc-if value="{{ modoCorregir }}" hint-placeholder-val="{{ false }}">
+<div class="velo"><div class="modal" role="dialog">
+<div style="font-size:16px;font-weight:700">Corregir el martes 24 de Pablo</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+<label class="campo">Entrada<input type="text" value="8:00"></label>
+<label class="campo">Salida<input type="text" value="17:30"></label>
+<label class="campo">Obra<input type="text" value="Almacén Alfa"></label>
+<label class="campo">Con quién<input type="text" value="Mateo"></label>
+</div>
+<div style="font-size:14px;color:#3D4451">No se borra nada: lo de ahora queda guardado.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ modoRetirar }}" hint-placeholder-val="{{ false }}">
+<div class="velo"><div class="modal" role="dialog">
+<div style="font-size:16px;font-weight:700;color:#7A1414">¿Quitar la confirmación del martes 24 de Pablo (9,5 h)?</div>
+<div style="font-size:14px;color:#3D4451">El día vuelve a pendiente y deja de contar hasta que lo confirmes. No se borra nada.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-peligro" type="button" onClick="{{ cerrar }}">Sí, quitarla</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">No, dejarla</button></div>
+</div></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ verTrabL }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+<h2 style="margin:0;font-size:22px">Hugo · lunes 23</h2>
+<span style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:700;background:{{ lBg }};color:{{ lColor }}">{{ trabLEtiqueta }}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+<div class="caja" style="padding:0">
+<div class="et" style="color:#3D4451">{{ lAntesEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ lAntesTachado }}"><strong>8:00–16:00</strong> · Nave Beta</div>
+<div style="font-size:15px;color:#3D4451;margin-top:6px">8 h · con Elías · lo mandó Hugo</div>
+</div>
+<div class="caja" style="padding:0">
+<div class="et" style="color:#014397">{{ lAhoraEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ lAhoraTachado }}">{{ trabLAhora }}</div>
+<div style="font-size:13px;color:#3D4451;margin-top:10px">{{ trabLQuien }}</div>
+</div>
+</div>
+<sc-if value="{{ trabLAnulado }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7">
+<button class="btn btn-pri" type="button" onClick="{{ lAceptar }}" style="min-height:44px;font-size:15px;padding:0 20px">✓ Aceptar: queda anulado</button>
+<button class="btn btn-peligro" type="button" onClick="{{ lRechazar }}" style="min-height:44px;font-size:15px">✕ Rechazar: siguen valiendo las 8 h</button>
+</div>
+</sc-if>
+<sc-if value="{{ modoRehacer }}" hint-placeholder-val="{{ false }}">
+<div class="velo"><div class="modal" role="dialog">
+<div style="font-size:16px;font-weight:700">¿Rehacer 8:00–16:00 en Nave Beta (8 h) para Hugo?</div>
+<div style="font-size:14px;color:#3D4451">No se borra nada: la anulación queda guardada. Lo que rehaces tú entra ya confirmado.</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ rehacer }}">✓ Rehacer</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ trabLHecho }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7"><span style="font-size:15px;color:#1B5E2F;font-weight:700">{{ lHecho }}</span></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ verCasimiro }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+<h2 style="margin:0;font-size:22px">Dani · viernes 20</h2>
+<span style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;font-size:15px;font-weight:700;background:{{ pBg }};color:{{ pColor }}">{{ pEtiqueta }}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+<div class="caja" style="padding:0">
+<div class="et" style="color:#1B5E2F">{{ pAntesEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ pAntesTachado }}"><strong>8:30–15:30</strong> · Almacén Alfa</div>
+<div style="font-size:15px;margin-top:6px">7 h · con Raúl</div>
+<div style="font-size:13px;color:#3D4451;margin-top:10px">Lo confirmaste el lunes 23 a las 9:05</div>
+</div>
+<div class="caja" style="padding:0">
+<div class="et" style="color:#014397">{{ pAhoraEt }}</div>
+<div style="margin-top:10px;font-size:18px;text-decoration:{{ pAhoraTachado }}"><strong>8:30–16:30</strong> · Almacén Alfa</div>
+<div style="font-size:15px;margin-top:6px">8 h · con Raúl</div>
+<div style="font-size:13px;color:#3D4451;margin-top:10px">Lo propuso Dani el martes 24 a las 19:10</div>
+</div>
+</div>
+<div class="caja" style="padding:12px 0 0;border-top:1px solid #E3E7ED;border-radius:0">
+<div style="font-size:13px;font-weight:700">Nota de voz de Dani · martes 24, 19:10</div>
+<div style="margin-top:4px;font-size:12px;font-weight:700;color:#3D4451">Nota de voz · 0:15 · lo que dice:</div>
+<div style="margin-top:8px;font-size:15px;color:#3D4451;font-style:italic">[Lo que dice la nota, escrito tal cual]</div>
+</div>
+<sc-if value="{{ pSinDecidir }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7">
+<button class="btn btn-pri" type="button" onClick="{{ aceptar }}" style="min-height:44px;font-size:15px;padding:0 20px">✓ Aceptar: pasa a 8 h</button>
+<button class="btn btn-peligro" type="button" onClick="{{ rechazar }}" style="min-height:44px;font-size:15px">✕ Rechazar: se queda en 7 h</button>
+<button class="btn btn-sec" type="button" onClick="{{ abrirPreguntar }}" style="min-height:44px;font-size:15px">Preguntar a Dani</button>
+</div>
+</sc-if>
+<sc-if value="{{ pDecidida }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7"><span style="font-size:15px;font-weight:700;color:{{ pColor }}">{{ pHecho }}</span><a class="btn btn-sec" href="Main.html" style="min-height:44px;font-size:15px">Volver a Hoy</a></div></sc-if>
+<sc-if value="{{ modoPreguntar }}" hint-placeholder-val="{{ false }}">
+<div class="velo"><div class="modal" role="dialog">
+<div style="font-size:16px;font-weight:700">Preguntar a Dani, por Telegram</div>
+<div class="et" style="color:#014397">PREGUNTA DE LA OFICINA (Marta)</div>
+<label class="campo">Puedes cambiarla antes de enviarla<textarea rows="3">¿Me puedes confirmar a qué hora terminaste el viernes 20 de noviembre en Almacén Alfa?</textarea></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">Enviar a Dani</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
+</div></div>
+</sc-if>
+</div>
+</sc-if>
+
+</section>
+</div>
+</main>
+</div>
+</template>
+<div id="raiz"></div>
+<script src="motor.js"></script>
+<script src="DiaCambiadoDesdeHoy.componente.js"></script>
+</body>
+</html>

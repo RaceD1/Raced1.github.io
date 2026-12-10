@@ -1,0 +1,73 @@
+/* Aspecto de la pantalla de Marta: colores de marca y de estado, tamaños y formas. Un cambio de la visita se hace aquí, en textos.js y en orden.js. */
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+:root{
+  --marca:#014397; --marca-clara:#E6EEF8; --blanco:#FFFFFF; --texto:#1A1D21; --texto-2:#3D4451; --borde:#C9CED6; --borde-2:#9AA3AF;
+  --ok:#1B5E2F; --ok-fondo:#E7F3EA; --ok-fondo-2:#F7FBF8;
+  --pend:#6B3A00; --pend-borde:#B45309; --pend-fondo:#FFF4E0; --pend-fondo-2:#FFF9EE;
+  --rojo:#9B1C1C; --gris:#2F3640; --gris-borde:#5B6370; --gris-fondo:#EEF0F3;
+  --letra:15px; --letra-pequena:13px; --alto-boton:40px; --alto-deshacer:44px;
+  --fuente:"DejaVu Sans",Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blanco);font-family:var(--fuente);font-size:var(--letra);color:var(--texto)}
+a{color:var(--marca)}
+h1{margin:0;font-size:22px} h2{margin:0;font-size:18px} h3{margin:0;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;min-height:var(--alto-boton);padding:0 16px;border-radius:8px;font:700 14px var(--fuente);gap:6px}
+.btn-pri{background:var(--marca);color:#fff;border:2px solid var(--marca)}
+.btn-sec{background:#fff;color:var(--marca);border:2px solid var(--marca)}
+.btn-peligro{background:#fff;color:var(--rojo);border:2px solid var(--rojo)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-deshacer{min-height:var(--alto-deshacer)}
+.enlace{background:none;border:0;color:var(--marca);text-decoration:underline;cursor:pointer;font:14px var(--fuente);padding:4px}
+.nav{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:8px;font:700 14px var(--fuente);color:var(--marca);text-decoration:none;border:2px solid transparent;background:none;cursor:pointer}
+.nav:hover{border-color:var(--marca)} .nav.on{background:var(--marca);color:#fff}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:12px;background:var(--marca-clara);color:var(--marca)}
+.nav.on .n{background:#fff}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;font:700 14px var(--fuente);cursor:pointer;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 12px}
+.cabecera{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;border-bottom:3px solid var(--marca)}
+.cabecera img{height:36px;width:auto}
+.cabecera nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 640px}
+main{max-width:1366px;margin:0 auto;padding:16px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.caja{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--borde);border-radius:12px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tarjeta{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;border:2px solid var(--borde)}
+.tarjeta .num{font-size:32px;font-weight:700;line-height:1}
+.tarjeta .tit{font-size:17px;font-weight:700}
+.est-pend{border-color:var(--pend-borde);background:var(--pend-fondo-2);color:var(--pend)}
+.est-camb{border-color:var(--marca);background:#F5F8FC;color:var(--marca)}
+.est-rojo{border-color:var(--rojo);background:#fff;color:var(--rojo)}
+.est-ok{border-color:var(--ok);background:var(--ok-fondo-2);color:var(--ok)}
+.est-falta{border-color:var(--gris-borde);background:var(--gris-fondo);color:var(--gris)}
+.est-nada{border:2px dashed var(--gris-borde);background:#fff;color:var(--gris)}
+.chip-ok{background:var(--ok-fondo);color:var(--ok);border:2px solid var(--ok)}
+.chip-pend{background:var(--pend-fondo);color:var(--pend);border:2px solid var(--pend-borde)}
+.chip-camb{background:var(--marca-clara);color:var(--marca);border:2px solid var(--marca)}
+.chip-falta{background:var(--gris-fondo);color:var(--gris);border:2px solid var(--gris-borde)}
+.chip-nada{background:#fff;color:var(--gris);border:2px dashed var(--gris-borde)}
+.chip-on{box-shadow:0 0 0 3px var(--marca)}
+.barra{display:flex;height:10px;border-radius:5px;overflow:hidden;border:1px solid var(--borde-2)}
+.pequena{font-size:var(--letra-pequena);color:var(--texto-2)}
+.aviso{padding:8px 12px;border-radius:8px;background:var(--pend-fondo);border:1px solid var(--pend-borde);color:var(--pend);font-size:14px}
+.aviso-rojo{background:#FBEDED;border-color:var(--rojo);color:var(--rojo)}
+.hueco{padding:12px 16px;border:2px dashed var(--gris-borde);border-radius:12px;background:var(--gris-fondo);color:var(--gris);font-size:14px}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--borde);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:13px;color:var(--texto-2)}
+.velo{position:fixed;inset:0;background:rgba(26,29,33,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:20}
+.modal{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:20px 22px;width:560px;max-width:92vw;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.campo input,.campo textarea,.campo select{min-height:38px;font:14px var(--fuente);padding:6px 10px;border:2px solid var(--borde-2);border-radius:8px}
+.cuadricula{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{padding:8px 12px;border-radius:10px;border:1px solid var(--borde);font-size:14px;max-width:760px}
+.msg.asistente{background:var(--marca-clara);margin-left:24px}
+.aviso-emergente{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--texto);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;max-width:90vw}
+.a4{background:#fff;color:#000;border:1px solid var(--borde-2);padding:24px;max-width:794px}
+@media print{.cabecera,.sin-imprimir,.velo{display:none!important}.a4{border:0}}
+/* Boceto tras la entrada: franja discreta arriba y el boceto ocupando el resto de la ventana. */
+.marco-boceto{display:flex;flex-direction:column;height:100vh}
+.marco-franja{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 20px;background:var(--marca-clara);color:var(--texto-2);font-size:13px;border-bottom:1px solid var(--borde)}
+.marco-boceto iframe{flex:1;width:100%;border:0;background:#fff}
+[hidden]{display:none!important}

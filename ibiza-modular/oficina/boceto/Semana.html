@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Trabajadores</title>
+<style>
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+body{margin:0;background:#FFFFFF}
+a{color:#014397}
+.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn-pri{background:#014397;color:#FFFFFF;border:2px solid #014397}
+.btn-sec{background:#FFFFFF;color:#014397;border:2px solid #014397}
+.nav{display:inline-flex;align-items:center;border-radius:8px;font-weight:700;color:#014397;text-decoration:none;border:2px solid transparent;box-sizing:border-box}
+.nav:hover{border-color:#014397}
+.nav.on{background:#014397;color:#FFFFFF}
+.n{display:inline-flex;align-items:center;justify-content:center;background:#E6EEF8;color:#014397;box-sizing:border-box}
+.nav.on .n{background:#FFFFFF}
+.fila{display:grid;grid-template-columns:130px 100px 100px minmax(0,1fr) 170px;gap:12px;padding:9px 12px;align-items:start}
+
+.btn{min-height:40px;padding:0 16px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;gap:6px}
+.btn-peligro{background:#FFFFFF;color:#9B1C1C;border:2px solid #9B1C1C}
+.ico{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:19px;font-size:15px}
+.nav{min-height:38px;padding:0 12px;font-size:14px;gap:6px}
+.n{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:12px}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 8px;padding:2px 2px 12px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid #014397;border-radius:12px}
+.velo{position:fixed;inset:0;background:rgba(26,29,33,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:20}
+.modal{background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:20px 22px;width:560px;max-width:92vw;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.campo input,.campo textarea{min-height:38px;font:14px "DejaVu Sans",Verdana,sans-serif;padding:6px 10px;border:2px solid #9AA3AF;border-radius:8px;box-sizing:border-box}
+.nota-oficina{min-height:22px;padding:6px 10px;border:1px solid #C9CED6;border-radius:6px;font-size:14px;line-height:1.5;outline:none;white-space:pre-wrap}
+.nota-oficina:focus{border-color:#014397}
+.nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
+.mini{width:30px;height:30px;min-height:30px;padding:0;border-radius:15px;font-size:12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-d{min-height:36px;border-radius:8px;border:2px solid transparent;background:#FFFFFF;font:400 14px "DejaVu Sans",Verdana,sans-serif;color:#1A1D21;cursor:pointer;box-sizing:border-box}
+.cal-d:hover{border-color:#014397}
+.cifra{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.et{font-size:13px;font-weight:700}
+</style>
+<script src="guardia.js"></script>
+</head>
+<body>
+<template id="plantilla">
+
+<div style="font-family:'DejaVu Sans',Verdana,sans-serif;font-size:15px;color:#1A1D21;background:#FFFFFF;min-height:100vh;box-sizing:border-box">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;border-bottom:3px solid #014397">
+<img src="../activos/logo-ibiza-modular.jpg" alt="Ibiza Modular" style="height:36px;width:auto">
+<nav aria-label="Secciones" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 640px">
+<a class="nav" href="Main.html">⌂ Hoy</a><a class="nav" href="Dia.html">Horas <span class="n">8</span></a><a class="nav" href="DiaCambiado.html">Cambios <span class="n">3</span></a><a class="nav" href="PorCompletar.html">Por completar <span class="n">3</span></a><a class="nav on" href="Semana.html" aria-current="page">Trabajadores</a><a class="nav" href="Obras.html">Obras</a><span style="flex:1 1 auto"></span><a class="nav" href="Material.html">Material <span class="n">3</span></a>
+</nav>
+</header>
+
+<main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px">
+<a class="btn btn-sec" href="#" aria-label="Semana anterior">‹ Semana anterior</a>
+<h1 style="margin:0;font-size:22px">Semana del lunes 16 al domingo 22 de noviembre</h1>
+<a class="btn btn-sec" href="#" aria-label="Semana siguiente">Semana siguiente ›</a>
+</div>
+
+<sc-if value="{{ altaPend }}" hint-placeholder-val="{{ true }}">
+<section aria-label="Alta pendiente" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:#FDECEA">
+<div style="font-size:17px;font-weight:700;color:#9B1C1C">⚠ Alta pendiente: «Jorge»</div>
+<div style="font-size:15px">Raúl mandó el lunes 23, a las 18:10, horas de «Jorge», que no está dado de alta. No se anotaron: al darlo de alta, anótalas tú o pide a Raúl que las vuelva a mandar.</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn btn-pri" type="button" onClick="{{ darAlta }}">Darlo de alta</button><button class="btn btn-sec" type="button" onClick="{{ rechazarAlta }}">No es un trabajador nuestro</button><a class="btn btn-sec" href="#">Ver el mensaje (texto del lunes 23, 18:10)</a></div>
+</section>
+</sc-if>
+<sc-if value="{{ altaHecha }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:700;color:#1B5E2F;padding:12px 16px;border-radius:12px;background:#F7FBF8">{{ altaTxt }}</div></sc-if>
+
+<sc-if value="{{ hayAnotado }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:700;color:#1B5E2F;padding:12px 16px;border-radius:12px;background:#F7FBF8">{{ anotadoTxt }}</div></sc-if>
+<div role="tablist" aria-label="Trabajadores" class="tabs">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="9">
+<button class="tab" type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.elegir }}" style="background:{{ t.bg }};color:{{ t.c }};border:{{ t.borde }};outline:{{ t.outline }};outline-offset:2px"><span aria-hidden="true">{{ t.marca }}</span>{{ t.nombre }}</button>
+</sc-for>
+</div>
+
+<section role="tabpanel" aria-label="{{ p.nombre }}, semana del 16 al 22" class="panel">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px">
+<h2 style="margin:0;font-size:22px">{{ p.nombre }}</h2>
+<span style="font-size:14px;color:#3D4451">{{ p.rol }}</span>
+<button class="btn btn-sec" type="button" onClick="{{ abrirAnotar }}" aria-label="Anotar horas a {{ p.nombre }}" title="Anotar horas"><span aria-hidden="true" style="font-size:20px;line-height:1">+</span> Anotar horas</button>
+<div style="flex:1 1 auto"></div>
+<sc-if value="{{ p.salio }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:700;color:#1B5E2F">✓ Hoja de la semana: {{ p.titulo }}</span><a class="btn btn-sec" href="#">Abrir la hoja</a></sc-if>
+<sc-if value="{{ p.hayCambios }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:14px;font-weight:700;background:#FDECEA;color:#9B1C1C"><span aria-hidden="true">⚠</span>Hay cambios desde la última hoja</span></sc-if>
+<sc-if value="{{ p.salio }}" hint-placeholder-val="{{ true }}"><button class="btn {{ p.genClase }}" type="button" onClick="{{ generar }}">Generar la hoja</button></sc-if>
+<sc-if value="{{ p.noSalio }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700;color:#6B3A00">◷ La hoja aún no ha salido: {{ p.detalle }}</span></sc-if>
+<sc-if value="{{ p.puedeJueves }}" hint-placeholder-val="{{ false }}"><button class="btn btn-pri" type="button" onClick="{{ confirmarJueves }}">✓ Confirmar el jueves 19</button></sc-if>
+<sc-if value="{{ p.hayIr }}" hint-placeholder-val="{{ false }}"><a class="btn btn-pri" href="{{ p.irHref }}">{{ p.irTxt }} ›</a></sc-if>
+</div>
+
+<sc-if value="{{ p.salio }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#3D4451">{{ p.genTxt }}</div></sc-if>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px"><span style="font-weight:700">Registro de entrada y salida de {{ p.nombre }}, para firmar cada día:</span><span>noviembre</span><a class="btn btn-sec" href="#">Abrir</a><a class="btn btn-sec" href="#" download="">↓ Descargar</a><span style="color:#3D4451">El de diciembre se genera el lunes 30.</span></div>
+
+<sc-if value="{{ esEvaristo }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="overflow-x:auto;border-radius:10px">
+<div role="table" aria-label="Días de la semana de Raúl" style="min-width:900px">
+<div role="row" class="fila" style="background:#F2F5FA;border-bottom:2px solid #014397;font-size:13px;font-weight:700;color:#2F3640">
+<div role="columnheader">Día</div><div role="columnheader" style="text-align:right">{{ p.nombre }}</div><div role="columnheader" style="text-align:right">Extra</div><div role="columnheader">Dónde y con quién</div><div role="columnheader">Estado</div>
+</div>
+<sc-for list="{{ dias }}" as="d" hint-placeholder-count="7">
+<div role="row" class="fila" style="border-bottom:1px solid #DDE1E7;background:{{ d.fondo }}">
+<div role="cell"><strong>{{ d.dia }}</strong></div>
+<div role="cell" style="font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:{{ d.rColor }}">{{ d.total }}</div>
+<div role="cell" style="font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:{{ d.rColor }}">{{ d.extra }}</div>
+<div role="cell" style="font-size:14px;line-height:1.55;white-space:pre-line">{{ d.tramos }}</div>
+<div role="cell"><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:{{ d.eBg }};color:{{ d.eColor }}">{{ d.eTxt }}</span>
+<sc-if value="{{ d.aviso }}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;font-size:13px;color:#9B1C1C;font-weight:700">⚠ {{ d.avisoTxt }}</div></sc-if></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<div style="padding:12px 14px;border-radius:12px;background:#F7FBF8">
+<div style="font-size:14px;font-weight:700;color:#1B5E2F">✓ Confirmado: cuenta</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px">{{ totConf }}</div>
+<div style="font-size:14px">{{ jorConf }} de jornada</div>
+</div>
+<div style="padding:12px 14px;border-radius:12px;background:#F7FBF8">
+<div style="font-size:14px;font-weight:700;color:#1B5E2F">✓ Extra de la semana</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px">{{ extSemana }}</div>
+<div style="font-size:14px">{{ extDetalle }}</div>
+</div>
+<sc-if value="{{ falta }}" hint-placeholder-val="{{ true }}">
+<div style="padding:12px 14px;border-radius:12px;background:#FFF9EE">
+<div style="font-size:14px;font-weight:700;color:#6B3A00">◷ Pendiente: aún no cuenta</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px;color:#6B3A00">10 h</div>
+<div style="font-size:14px;color:#6B3A00">el jueves 19: 8 de jornada y 2 de extra</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ esTrabR }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Faltas de Iván en la semana" style="display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:17px">Faltas de la semana</h3>
+<div style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:12px;background:#EEF0F3">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><strong style="font-size:16px">Jueves 19</strong><span style="font-size:15px">Falta todo el día · 0 h</span><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:#E7F3EA;color:#1B5E2F">✓ Falta aceptada</span><span style="font-size:13px;color:#3D4451">Un día sin horas no resta de la extra.</span></div>
+<div role="group" aria-label="Motivo de la falta" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span class="et" style="min-width:110px">Motivo</span>
+<sc-for list="{{ fMotivos }}" as="m" hint-placeholder-count="2"><button class="btn" type="button" aria-pressed="{{ m.sel }}" onClick="{{ m.elegir }}" style="background:{{ m.bg }};color:{{ m.c }};border:2px solid #014397"><span aria-hidden="true">{{ m.marca }}</span>{{ m.t }}</button></sc-for>
+</div>
+<sc-if value="{{ fMedico }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#3D4451;line-height:1.5">Se guarda y se ve solo la palabra «Médico», sin ningún detalle.</div></sc-if>
+<sc-if value="{{ fOtro }}" hint-placeholder-val="{{ false }}"><label class="campo">Motivo (si es médico, elige «Médico» y no lo escribas)<input type="text" value="{{ fOtroTxt }}" onChange="{{ setFOtro }}"></label></sc-if>
+<div role="group" aria-label="¿Está justificada?" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span class="et" style="min-width:110px">¿Justificada?</span>
+<sc-for list="{{ fJust }}" as="j" hint-placeholder-count="3"><button class="btn" type="button" aria-pressed="{{ j.sel }}" onClick="{{ j.elegir }}" style="background:{{ j.bg }};color:{{ j.c }};border:2px solid {{ j.b }}"><span aria-hidden="true">{{ j.marca }}</span>{{ j.t }}</button></sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ esTrabL }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Extra de Gael y semana en negativo" style="display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:17px">Extra de la semana: compensa la semana en negativo</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<div style="padding:12px 14px;border-radius:12px;background:#F2F5FA">
+<div style="font-size:14px;font-weight:700;color:#014397">Extra de la semana, antes de compensar</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px">1,5 h</div>
+<div style="font-size:14px">el lunes 16 hizo 9,5 h; los demás días, 8 h</div>
+</div>
+<div style="padding:12px 14px;border-radius:12px;background:#FDECEA">
+<div style="font-size:14px;font-weight:700;color:#9B1C1C">− Se resta: viene de la semana del 9 al 15</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px;color:#9B1C1C">−1,5 h</div>
+<div style="font-size:14px;color:#9B1C1C">esa semana acabó en −4 h</div>
+</div>
+<div style="padding:12px 14px;border-radius:12px;background:#F7FBF8">
+<div style="font-size:14px;font-weight:700;color:#1B5E2F">✓ Extra de la semana, después de compensar</div>
+<div style="font-size:24px;font-weight:700;margin-top:4px">0 h</div>
+<div style="font-size:14px">1,5 menos 1,5: esta semana no queda extra</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:12px;border:2px solid #9B1C1C;background:#FFFFFF;font-size:15px">
+<strong>Semana del 9 al 15</strong><span style="font-weight:700;color:#9B1C1C">en negativo: −4 h</span><span style="color:#3D4451">(martes 10 y jueves 12, 6 h cada día)</span><span>· compensado 1,5 h en la semana del 16 al 22</span><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:#FDECEA;color:#9B1C1C">sin compensar: 2,5 h</span>
+</div>
+<div style="font-size:13px;color:#3D4451;line-height:1.5">La hoja que firma Gael no cambia.</div>
+</section>
+</sc-if>
+
+</section>
+
+<section aria-label="Qué quiere decir cada color" style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#2F3640;padding-top:8px;border-top:1px solid #DDE1E7">
+<span>✓ Confirmado: cuenta</span><span>◷ Pendiente: aún no cuenta</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FBE3E8;border:1px solid #C7647A;vertical-align:-1px"></span> Vacaciones</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E9E4F5;border:1px solid #7B68AE;vertical-align:-1px"></span> Festivo</span>
+</section>
+</main>
+
+<sc-if value="{{ mAnotar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Anotar horas a {{ aNombre }}" style="width:600px">
+<div style="font-size:18px;font-weight:700">Anotar horas · {{ aNombre }}</div>
+<div class="campo">Día
+<div style="display:flex;align-items:center;gap:8px">
+<span style="flex:1;min-height:38px;display:flex;align-items:center;padding:0 10px;border:2px solid #9AA3AF;border-radius:8px;font-size:14px;font-weight:400;box-sizing:border-box">{{ aDiaTxt }}</span>
+<button class="btn btn-sec ico" type="button" onClick="{{ togCal }}" aria-label="Elegir el día en el calendario" aria-expanded="{{ aCal }}" title="Calendario"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{ aCal }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:flex-end;width:330px;max-width:100%;padding:12px;border:2px solid #014397;border-radius:10px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px;box-sizing:border-box">
+<div style="display:flex;align-items:center;justify-content:space-between"><button class="btn btn-sec mini" type="button" aria-label="Mes anterior">‹</button><strong style="font-size:15px">Noviembre 2026</strong><button class="btn btn-sec mini" type="button" aria-label="Mes siguiente">›</button></div>
+<div class="cal" style="font-size:12px;font-weight:700;color:#3D4451;text-align:center"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+<div class="cal"><sc-for list="{{ aCalDias }}" as="c" hint-placeholder-count="36"><button class="cal-d" type="button" onClick="{{ c.elegir }}" aria-label="{{ c.label }}" aria-pressed="{{ c.sel }}" style="background:{{ c.bg }};color:{{ c.color }};border-color:{{ c.borde }};font-weight:{{ c.peso }};visibility:{{ c.vis }}">{{ c.n }}</button></sc-for></div>
+<div style="font-size:12px;color:#3D4451">Con recuadro, hoy (miércoles 25). En azul, el día elegido.</div>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="campo">Desde<input type="text" value="{{ aDesde }}" onChange="{{ setDesde }}"></label><label class="campo">Hasta<input type="text" value="{{ aHasta }}" onChange="{{ setHasta }}"></label></div>
+<label class="campo">Obra<input type="text" placeholder="Busca la obra por su nombre o su referencia"></label>
+<sc-if value="{{ aHayRec }}" hint-placeholder-val="{{ true }}">
+<div class="et" style="color:#3D4451">Obras de {{ aNombre }} en los últimos 7 días</div>
+<sc-for list="{{ aRec }}" as="o" hint-placeholder-count="2"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">{{ o.refTxt }}</span><span style="font-weight:400;color:#3D4451"> · {{ o.cuando }}</span></button></sc-for>
+</sc-if>
+<sc-if value="{{ aSinRec }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">No tiene obras en los últimos 7 días: búscala por su nombre.</div></sc-if>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-radius:10px;background:#F2F5FA">
+<div><div class="et" style="color:#3D4451">Total</div><div class="cifra">{{ aTotalTxt }}</div><div style="font-size:12px;color:#3D4451">sale de desde y hasta</div></div>
+<div><div class="et" style="color:#3D4451">Normales</div><div class="cifra">{{ aNormTxt }}</div><div style="font-size:12px;color:#3D4451">el total menos la extra</div></div>
+<label class="campo" style="color:#014397">Extra (la escribes tú)<input type="text" inputmode="decimal" value="{{ aExtra }}" onChange="{{ setExtra }}" style="font-size:20px;font-weight:700;max-width:110px;border-color:{{ aExtraBorde }}"></label>
+</div>
+<sc-if value="{{ aMal }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display:flex;gap:8px;font-size:14px;font-weight:700;padding:8px 12px;border-radius:8px;background:#FDECEA;color:#9B1C1C"><span aria-hidden="true">⚠</span><span>{{ aMalTxt }}</span></div></sc-if>
+<div style="font-size:13px;color:#3D4451;line-height:1.5">De 8:00 a 16:00 son 8 h: con extra 0, 8 normales; si escribes 1 en extra, 7 normales y 1 extra.</div>
+<div style="font-size:13px;color:#3D4451;line-height:1.5">Lo que anotas tú manda: no se recalcula y este día no resta de la extra de la semana. Entra ya confirmado; si pisa otras horas de ese día, queda pendiente y te dice por qué.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarAnotar }}" style="opacity:{{ aOp }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
+</div></div></sc-if>
+</div>
+</template>
+<div id="raiz"></div>
+<script src="motor.js"></script>
+<script src="Semana.componente.js"></script>
+</body>
+</html>

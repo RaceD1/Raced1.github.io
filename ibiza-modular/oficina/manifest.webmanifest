@@ -1,0 +1,13 @@
+{
+  "name": "Ibiza Modular",
+  "short_name": "Ibiza Modular",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#014397",
+  "icons": [
+    { "src": "activos/icono-ibiza-modular.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

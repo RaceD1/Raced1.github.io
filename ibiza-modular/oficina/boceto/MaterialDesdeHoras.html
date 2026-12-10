@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Material, llegando desde Horas</title>
+<style>
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("../activos/DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+body{margin:0;background:#FFFFFF}
+a{color:#014397}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 22px;border-radius:8px;font:700 17px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn-pri{background:#014397;color:#FFFFFF;border:2px solid #014397}
+.btn-sec{background:#FFFFFF;color:#014397;border:2px solid #014397}
+.nav{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:8px;font-weight:700;font-size:14px;color:#014397;text-decoration:none;border:2px solid transparent;box-sizing:border-box}
+.nav:hover{border-color:#014397}
+.nav.on{background:#014397;color:#FFFFFF}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:#E6EEF8;color:#014397;font-size:13px;box-sizing:border-box}
+.nav.on .n{background:#FFFFFF}
+
+.btn{min-height:40px;padding:0 16px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;gap:6px}
+.btn-peligro{background:#FFFFFF;color:#9B1C1C;border:2px solid #9B1C1C}
+.ico{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:19px;font-size:15px}
+.nav{min-height:38px;padding:0 12px;font-size:14px;gap:6px}
+.n{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:12px}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 8px;padding:2px 2px 12px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid #014397;border-radius:12px}
+.velo{position:fixed;inset:0;background:rgba(26,29,33,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:20}
+.modal{background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:20px 22px;width:560px;max-width:92vw;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.campo input,.campo textarea{min-height:38px;font:14px "DejaVu Sans",Verdana,sans-serif;padding:6px 10px;border:2px solid #9AA3AF;border-radius:8px;box-sizing:border-box}
+.nota-oficina{min-height:22px;padding:6px 10px;border:1px solid #C9CED6;border-radius:6px;font-size:14px;line-height:1.5;outline:none;white-space:pre-wrap}
+.nota-oficina:focus{border-color:#014397}
+.nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
+.et{font-size:13px;font-weight:700}
+</style>
+<script src="guardia.js"></script>
+</head>
+<body>
+<template id="plantilla">
+
+<div style="font-family:'DejaVu Sans',Verdana,sans-serif;font-size:15px;color:#1A1D21;background:#FFFFFF;min-height:100vh;box-sizing:border-box">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;border-bottom:3px solid #014397">
+<img src="../activos/logo-ibiza-modular.jpg" alt="Ibiza Modular" style="height:36px;width:auto">
+<nav aria-label="Secciones" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 640px">
+<a class="nav" href="Main.html">⌂ Hoy</a><a class="nav" href="Dia.html">Horas <span class="n">8</span></a><a class="nav" href="DiaCambiado.html">Cambios <span class="n">3</span></a><a class="nav" href="PorCompletar.html">Por completar <span class="n">3</span></a><a class="nav" href="Semana.html">Trabajadores</a><a class="nav" href="Obras.html">Obras</a><span style="flex:1 1 auto"></span><a class="nav on" href="Material.html" aria-current="page">Material <span class="n">{{ nNuevos }}</span></a>
+</nav>
+</header>
+
+<main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+
+<sc-if value="{{ verVolver }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+<a class="btn btn-pri" href="Dia.html" style="min-height:44px;font-size:15px;padding:0 24px;background:#B45309;border-color:#B45309">‹ Volver a Horas · martes 24</a>
+</div>
+</sc-if>
+
+<div>
+<h1 style="margin:0;font-size:22px">● Material</h1>
+<p style="margin:6px 0 0;font-size:15px">Lo que mandan sobre material, tal como llegó. Búscalo por trabajador, por día o por lo que dice.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">
+<label class="campo" style="flex-direction:row;align-items:center;gap:10px">Buscar en lo que dicen<input type="text" placeholder="Una palabra del texto o de la nota de voz" style="flex:1;max-width:520px"></label>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Trabajador</span>
+<sc-for list="{{ fQuien }}" as="f" hint-placeholder-count="5"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Día</span>
+<sc-for list="{{ fDia }}" as="f" hint-placeholder-count="3"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+</div>
+<sc-if value="{{ hayFiltro }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#3D4451">{{ nVisibles }} de {{ nTotal }} · <button class="btn btn-sec" type="button" onClick="{{ quitar }}">Quitar los filtros</button></div></sc-if>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px">
+<sc-for list="{{ material }}" as="m" hint-placeholder-count="4">
+<article style="border:3px solid {{ m.borde }};border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;background:{{ m.eBg }};color:{{ m.eColor }}">{{ m.eTxt }}</span>
+<strong style="font-size:17px">{{ m.quien }}</strong>
+</div>
+<div style="font-size:14px;color:#3D4451">{{ m.cuando }} · {{ m.tipo }}</div>
+<sc-if value="{{ m.esFoto }}" hint-placeholder-val="{{ false }}"><div style="position:relative"><div role="img" aria-label="Foto del material" style="height:180px;border-radius:8px;background:#E9EDF2;display:flex;align-items:center;justify-content:center;color:#3D4451;font-size:14px">[la foto, tal cual]</div><a class="btn btn-sec ico" href="#" download="" aria-label="Descargar la foto a tu ordenador" title="Descargar" style="position:absolute;top:8px;right:8px;width:44px;min-width:44px;height:44px;min-height:44px;font-size:16px">↓</a></div></sc-if>
+<sc-if value="{{ m.esVoz }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:700;color:#3D4451">Nota de voz · 0:21 · lo que dice:</div></sc-if>
+<div style="font-size:15px;color:#3D4451;font-style:italic">{{ m.texto }}</div>
+<sc-if value="{{ m.nuevo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" type="button" onClick="{{ m.ver }}">✓ Ya lo he visto</button></sc-if>
+<sc-if value="{{ m.visto }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#1B5E2F;font-weight:700">✓ {{ m.vistoTxt }}</div></sc-if>
+</article>
+</sc-for>
+</div>
+
+<sc-if value="{{ todoVisto }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:16px;font-weight:700;color:#1B5E2F;padding:16px 20px;border-radius:12px;background:#F7FBF8">✓ No queda material nuevo.</div>
+</sc-if>
+
+</main>
+</div>
+</template>
+<div id="raiz"></div>
+<script src="motor.js"></script>
+<script src="MaterialDesdeHoras.componente.js"></script>
+</body>
+</html>
