@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Facturas · confirmadas</title>
+<style>
+@font-face{font-family:"DejaVu Sans";src:url("activos/DejaVuSans.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DejaVu Sans";src:url("activos/DejaVuSans-Bold.ttf") format("truetype");font-weight:700}
+body{margin:0;background:#FFFFFF}
+a{color:#014397}
+.btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn-pri{background:#014397;color:#FFFFFF;border:2px solid #014397}
+.btn-sec{background:#FFFFFF;color:#014397;border:2px solid #014397}
+.nav{display:inline-flex;align-items:center;border-radius:8px;font-weight:700;color:#014397;text-decoration:none;border:2px solid transparent;box-sizing:border-box}
+.nav:hover{border-color:#014397}
+.nav.on{background:#014397;color:#FFFFFF}
+.n{display:inline-flex;align-items:center;justify-content:center;background:#E6EEF8;color:#014397;box-sizing:border-box}
+.nav.on .n{background:#FFFFFF}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.btn{min-height:40px;padding:0 16px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;gap:6px}
+.btn-peligro{background:#FFFFFF;color:#9B1C1C;border:2px solid #9B1C1C}
+.ico{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border-radius:19px;font-size:15px}
+.nav{min-height:38px;padding:0 12px;font-size:14px;gap:6px}
+.n{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:12px}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:8px;font:700 14px "DejaVu Sans",Verdana,sans-serif;cursor:pointer;box-sizing:border-box}
+.tabs{display:flex;flex-wrap:wrap;gap:8px 8px;padding:2px 2px 12px}
+.panel{display:flex;flex-direction:column;gap:14px;padding:18px;border:2px solid #014397;border-radius:12px}
+.velo{position:fixed;inset:0;background:rgba(26,29,33,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:20}
+.modal{background:#FFFFFF;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:20px 22px;width:560px;max-width:92vw;max-height:80vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-sizing:border-box}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.campo input,.campo textarea{min-height:38px;font:14px "DejaVu Sans",Verdana,sans-serif;padding:6px 10px;border:2px solid #9AA3AF;border-radius:8px;box-sizing:border-box}
+.nota-oficina{min-height:22px;padding:6px 10px;border:1px solid #C9CED6;border-radius:6px;font-size:14px;line-height:1.5;outline:none;white-space:pre-wrap}
+.nota-oficina:focus{border-color:#014397}
+.nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
+.et{font-size:13px;font-weight:700}
+.btn-s{min-height:34px;padding:0 10px;font-size:13px}
+.hueco{border:2px dashed #5B6370;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;color:#2F3640;background:#FBFBFC}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;box-sizing:border-box}
+.fila{display:grid;grid-template-columns:minmax(180px,1.6fr) 110px 100px 100px 110px 150px 130px 150px 70px;align-items:center;gap:0 10px;padding:8px 10px;border-bottom:1px solid #DDE1E7;font-size:14px}
+</style>
+</head>
+<body>
+<template id="plantilla">
+
+<div style="font-family:'DejaVu Sans',Verdana,sans-serif;font-size:15px;color:#1A1D21;background:#FFFFFF;min-height:100vh;box-sizing:border-box">
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;border-bottom:3px solid #014397">
+<img src="activos/logo-ibiza-modular.jpg" alt="Ibiza Modular" style="height:36px;width:auto">
+<nav aria-label="Secciones" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1 1 640px">
+<a class="nav" href="Main.html">⌂ Hoy</a><a class="nav" href="Dia.html">Horas <span class="n">8</span></a><a class="nav" href="DiaCambiado.html">Cambios <span class="n">3</span></a><a class="nav" href="PorCompletar.html">Por completar <span class="n">5</span></a><a class="nav" href="Semana.html">Trabajadores</a><a class="nav" href="Obras.html">Obras</a><a class="nav on" href="Facturas.html" aria-current="page">Facturas <span class="n">6</span></a><span style="flex:1 1 auto"></span><a class="nav" href="Material.html">Material <span class="n">3</span></a>
+</nav>
+</header>
+
+<main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px">
+<h1 style="margin:0;font-size:22px">Facturas de compra · confirmadas</h1>
+<div style="flex:1 1 auto"></div>
+<nav aria-label="Facturas" style="display:flex;flex-wrap:wrap;gap:8px">
+<a class="tab" href="Facturas.html" style="background:#FFFFFF;color:#014397;border:2px solid #014397;text-decoration:none">◷ Por confirmar <span class="n">6</span></a>
+<a class="tab" href="FacturasConfirmadas.html" aria-current="page" style="background:#014397;color:#FFFFFF;border:2px solid #014397;text-decoration:none">✓ Confirmadas <span class="n">12</span></a>
+<a class="tab" href="FacturasNoSon.html" style="background:#FFFFFF;color:#014397;border:2px solid #014397;text-decoration:none">No son facturas <span class="n">6</span></a>
+</nav>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<div style="padding:8px 14px;border-radius:10px;background:#FFF4E0;border:2px solid #B45309"><div style="font-size:13px;font-weight:700;color:#6B3A00">◷ Por pagar</div><div style="font-size:20px;font-weight:700">{{ totPor }}</div><div style="font-size:12px;color:#3D4451">{{ nPor }} facturas · con lo que ves ahora</div></div>
+<div style="padding:8px 14px;border-radius:10px;background:#E7F3EA;border:2px solid #1B5E2F"><div style="font-size:13px;font-weight:700;color:#1B5E2F">● Pagadas</div><div style="font-size:20px;font-weight:700">{{ totPag }}</div><div style="font-size:12px;color:#3D4451">{{ nPag }} facturas · con lo que ves ahora</div></div>
+<div style="padding:8px 14px;border-radius:10px;background:#F2F5FA;border:2px solid #C9CED6"><div style="font-size:13px;font-weight:700;color:#014397">Vencen pronto</div><div style="font-size:20px;font-weight:700">{{ nVence }}</div><div style="font-size:12px;color:#3D4451">por pagar, hasta el 30 de noviembre</div></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;padding:12px 16px;border:2px solid #C9CED6;border-radius:12px">
+<label class="campo" style="flex-direction:row;align-items:center;gap:10px">Buscar<input type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Proveedor, número, empresa o importe" style="flex:1;max-width:520px"></label>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Ver</span>
+<sc-for list="{{ fVista }}" as="f" hint-placeholder-count="3"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Empresa</span>
+<sc-for list="{{ fEmp }}" as="f" hint-placeholder-count="4"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Estado</span>
+<sc-for list="{{ fPago }}" as="f" hint-placeholder-count="3"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+</div>
+<sc-if value="{{ hayFiltro }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#3D4451">{{ nVis }} de 12 · <button class="btn btn-sec btn-s" type="button" onClick="{{ quitar }}">Quitar los filtros</button></div></sc-if>
+</div>
+
+<sc-if value="{{ enLista }}" hint-placeholder-val="{{ true }}">
+<div role="table" aria-label="Facturas confirmadas" style="overflow-x:auto">
+<div style="min-width:1180px">
+<div role="row" class="fila" style="background:#F2F5FA;border-bottom:2px solid #014397;font-size:13px;font-weight:700;color:#2F3640"><div>Proveedor</div><div>Número</div><div>Fecha</div><div>Vence</div><div style="text-align:right">Total</div><div>Empresa</div><div>Tipo</div><div>Estado de pago</div><div></div></div>
+<sc-for list="{{ grupos }}" as="g" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 10px 6px;background:#FAFBFD;border-bottom:1px solid #C9CED6"><strong style="font-size:15px">{{ g.titulo }}</strong><span style="font-size:13px;color:#3D4451">{{ g.sub }}</span><span style="flex:1 1 auto"></span><strong style="font-size:14px">{{ g.total }}</strong></div>
+<sc-for list="{{ g.filas }}" as="r" hint-placeholder-count="2">
+<div role="row" class="fila"><div><strong>{{ r.prov }}</strong></div><div>{{ r.num }}</div><div>{{ r.fecha }}</div><div>{{ r.vence }}</div><div style="text-align:right;font-weight:700">{{ r.total }}</div>
+<div><span class="chip" style="background:{{ r.empBg }};color:{{ r.empC }}">{{ r.empTxt }}</span></div>
+<div style="font-size:13px">{{ r.tipo }}</div>
+<div><button class="btn btn-s" type="button" onClick="{{ r.pagoAct }}" aria-label="{{ r.pagoAria }}" style="background:{{ r.pBg }};color:{{ r.pC }};border:2px solid {{ r.pC }};min-width:130px">{{ r.pagoTxt }}</button></div>
+<div><button class="btn btn-sec btn-s" type="button" onClick="{{ r.ver }}">Ver</button></div></div>
+</sc-for>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ enGraf }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Gráfico por</span><sc-for list="{{ fGraf }}" as="f" hint-placeholder-count="2"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
+<span style="font-size:13px;color:#3D4451"><span style="display:inline-block;width:12px;height:12px;background:#1B5E2F;vertical-align:-1px"></span> pagadas · <span style="display:inline-block;width:12px;height:12px;background:#F5B04C;vertical-align:-1px"></span> por pagar</span></div>
+<sc-for list="{{ barras }}" as="b" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:240px 1fr 120px;align-items:center;gap:10px"><div style="font-size:14px;font-weight:700">{{ b.n }}</div><div style="display:flex;height:24px;background:#F2F5FA;border-radius:4px;overflow:hidden"><div style="width:{{ b.wPag }}%;background:#1B5E2F"></div><div style="width:{{ b.wPor }}%;background:#F5B04C"></div></div><div style="text-align:right;font-weight:700">{{ b.total }}</div></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">Ninguna factura cumple lo que has pedido.</div></sc-if>
+
+<sc-if value="{{ huecos }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+<div class="hueco"><strong>Las de Amazon · por confirmar con Marta (pregunta 73).</strong> Aquí salen en sus tres grupos (sueltas, INTRA COM y EXTRA COM). Falta saber cada cuánto las bajarías a la carpeta: cada semana o una vez al mes.</div>
+<div class="hueco"><strong>Correos al día · por confirmar con Marta (pregunta 76).</strong> Más o menos, ¿cuántos correos te llegan al día en cada buzón? Es la medida de cómo trabajas hoy.</div>
+</div>
+</sc-if>
+
+<section aria-label="Qué quiere decir cada color" style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#2F3640;padding-top:8px;border-top:1px solid #DDE1E7;align-items:center">
+<span>● Pagada: verde</span><span>◷ Por pagar: naranja</span><span>Pulsa el estado de una factura para cambiarlo. Lo haces tú, a mano.</span>
+<button class="btn btn-sec btn-s" type="button" onClick="{{ verHuecos }}">{{ txtHuecos }}</button>
+</section>
+
+<sc-if value="{{ mDet }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="La factura" style="width:720px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><div style="font-size:18px;font-weight:700">{{ d.prov }} · nº {{ d.num }}</div><span class="chip" style="background:{{ d.empBg }};color:{{ d.empC }}">{{ d.empTxt }}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div role="img" aria-label="El documento, de ejemplo" style="width:170px;min-height:200px;border:1px solid #9AA3AF;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box"><div style="font-size:12px;font-weight:700;color:#3D4451">PDF · 1 página</div><div style="height:8px;width:70%;background:#C9CED6"></div><div style="height:8px;width:45%;background:#DDE1E7"></div><div style="height:8px;width:90%;background:#DDE1E7"></div><div style="height:8px;width:80%;background:#DDE1E7"></div><div style="height:8px;width:40%;background:#C9CED6;align-self:flex-end"></div><div style="font-size:11px;color:#5B6370;margin-top:auto">[el original, de ejemplo]</div></div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5">
+<div>Fecha: <strong>{{ d.fecha }}</strong> · Vence: <strong>{{ d.vence }}</strong></div>
+<div>Base: <strong>{{ d.base }}</strong> · IVA: <strong>{{ d.iva }}</strong> · Total: <strong>{{ d.total }}</strong></div>
+<div>Tipo: <strong>{{ d.tipo }}</strong></div>
+<div style="padding:8px 10px;border-radius:8px;background:#F2F5FA"><strong>De dónde llegó:</strong> {{ d.orig }}</div>
+<div>Confirmada por Marta · {{ d.conf }}</div>
+<div>Carpeta: {{ d.carpeta }}</div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn btn-sec" type="button">Abrir el original</button><button class="btn" type="button" onClick="{{ d.pagoAct }}" style="background:{{ d.pBg }};color:{{ d.pC }};border:2px solid {{ d.pC }}">{{ d.pagoTxt }}</button><span style="font-size:13px;color:#3D4451">{{ d.pagoNota }}</span><span style="flex:1 1 auto"></span><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cerrar</button></div>
+</div></div></sc-if>
+
+</main>
+</div>
+</template>
+<div id="raiz"></div>
+<script src="motor.js"></script>
+<script src="FacturasConfirmadas.componente.js"></script>
+</body>
+</html>
