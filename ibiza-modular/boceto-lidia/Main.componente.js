@@ -9,8 +9,8 @@ class Component extends DCLogic {
       falta: { marca: '–', estado: 'falta sin aceptar', bg: '#EEF0F3', c: '#2F3640', borde: '2px solid #5B6370' },
       nada: { marca: '○', estado: 'sin nada', bg: '#FFFFFF', c: '#2F3640', borde: '2px dashed #5B6370' } };
     const P = [
-      ['Raúl', 'pendiente'], ['Dani', 'pendiente'], ['Mateo', 'pendiente'], ['Pablo', 'cambiado'],
-      ['Elías', 'pendiente'], ['Hugo', 'nada'], ['Álvaro', 'pendiente'], ['Iván', 'falta'], ['Gael', 'nada'] ];
+      ['Dani', 'pendiente'], ['Gael', 'nada'], ['Mateo', 'pendiente'], ['Iván', 'falta'], ['Raúl', 'pendiente'],
+      ['Elías', 'pendiente'], ['Álvaro', 'pendiente'], ['Hugo', 'nada'], ['Pablo', 'cambiado'] ];
     const personas = P.map(([nombre, k]) => ({ nombre, ...E[k] }));
     const nHechos = P.filter((x) => x[1] === 'confirmado' || x[1] === 'cambiado').length;
     const T = {
@@ -18,9 +18,9 @@ class Component extends DCLogic {
       camb: { borde: '#014397', fondo: '#F5F8FC', c: '#014397' },
       rojo: { borde: '#9B1C1C', fondo: '#FFFFFF', c: '#9B1C1C' } };
     const tareas = [
-      { n: 8, marca: '◷', titulo: 'Horas', linea: 'Las de ayer, martes 24, persona por persona. Iván tiene una falta por aceptar y Gael no mandó nada. 2 se pueden confirmar ya, sin avisos.', boton: 'Empezar por Raúl', href: 'Dia.html', ...T.pend },
+      { n: 8, marca: '◷', titulo: 'Horas', linea: 'Las de ayer, martes 24, persona por persona. Iván tiene una falta por aceptar y Gael no mandó nada. 2 se pueden confirmar ya, sin avisos.', boton: 'Empezar por Dani', href: 'Dia.html', ...T.pend },
       { n: 3, marca: '⇄', titulo: 'Cambios', linea: 'Proponen cambiar algo que ya confirmaste: Pablo (martes 24), Hugo (lunes 23, anularlo) y Dani (viernes 20).', boton: 'Ver los cambios', href: 'DiaCambiadoDesdeHoy.html', ...T.camb },
-      { n: 5, marca: '', tri: true, titulo: 'Por completar', linea: 'Llegaron a medias: a Dani le falta el horario y a Álvaro la obra. Elías mandó dos mensajes del martes que no cuadran: mira si son las mismas horas. Gael y Iván no mandaron nada un día de trabajo: anota sus horas, pregúntales o di que no hay.', boton: 'Completar', href: 'PorCompletar.html', ...T.rojo },
+      { n: 5, marca: '', tri: true, titulo: 'Por completar', linea: 'Gael y Iván no mandaron nada un día de trabajo: anota sus horas, pregúntales o di que no hay. Llegaron a medias: a Dani le falta el horario y a Álvaro la obra. Elías mandó dos mensajes del martes que no cuadran: mira si son las mismas horas.', boton: 'Completar', href: 'PorCompletar.html', ...T.rojo },
       { n: 5, marca: '◷', titulo: 'Días anteriores', linea: 'Sin confirmar: lunes 23, 2 personas; viernes 20, 1 persona; jueves 19, 1 persona; miércoles 18, 1 persona.', boton: 'Ver', href: 'Dia.html', ...T.pend },
       s.obraOk
         ? { n: 0, marca: '✓', titulo: 'Obras nuevas', linea: 'Casa Pinar, dada de alta (O-008). Las horas de Álvaro ya se pueden confirmar.', sin: true, borde: '#1B5E2F', fondo: '#F7FBF8', c: '#1B5E2F' }

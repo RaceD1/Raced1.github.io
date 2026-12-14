@@ -18,7 +18,8 @@ class Component extends DCLogic {
       { id: 'z2', quien: 'Iván', dia: 'lunes 23', sinParte: true, sabe: 'No mandó ningún mensaje ese día. No tiene vacaciones ni falta apuntadas.', falta: 'Saber si trabajó y, si fue así, dónde y cuántas horas', orig: '', entrada: '8:00', salida: '16:00', obra: '', tipo: 'sinparte',
         borrador: '¿Trabajaste el lunes 23 de noviembre? Si fue así, dime en qué obra y de qué hora a qué hora. Si no trabajaste, dímelo.',
         sug: [] } );
-    const lineas = LIN.map((x) => {
+    const ORDEN = ['z1', 'z2', 'c1', 'n1', 'r1'];
+    const lineas = ORDEN.map((id) => LIN.find((y) => y.id === id)).map((x) => {
       const st = s.l[x.id];
       const formAbierto = s.form === x.id;
       const E = (st === 'descartada' || st === 'mismas')
