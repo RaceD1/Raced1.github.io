@@ -1,7 +1,7 @@
 // Service worker de la pantalla de Marta: guarda SOLO ficheros estáticos de la propia pantalla (HTML, JS, CSS, tipos de letra, imágenes). Nunca datos:
 // no toca nada que no sea del propio origen ni nada que no sea un GET de un fichero estático (ni la función de entrada, ni la API, ni el token).
-const VERSION = "entrada-2";
-const ESTATICOS = ["./", "index.html", "main.js", "config.js", "acceso.js", "manifest.webmanifest", "aspecto/tema.css", "aspecto/textos.js", "../comun/entrada.css", "../comun/entrada.js", "../comun/entrada-flujo.js", "../comun/entrada-vista.js", "../comun/entrada-dom.js", "../comun/region.mjs", "boceto-marco.js", "activos/DejaVuSans.ttf", "activos/DejaVuSans-Bold.ttf", "activos/logo-ibiza-modular.jpg", "activos/icono-ibiza-modular.png"];
+const VERSION = "entrada-2-icono";
+const ESTATICOS = ["./", "index.html", "main.js", "config.js", "acceso.js", "manifest.webmanifest", "aspecto/tema.css", "aspecto/textos.js", "../comun/entrada.css", "../comun/entrada.js", "../comun/entrada-flujo.js", "../comun/entrada-vista.js", "../comun/entrada-dom.js", "../comun/region.mjs", "boceto-marco.js", "activos/DejaVuSans.ttf", "activos/DejaVuSans-Bold.ttf", "activos/logo-ibiza-modular.jpg", "activos/icono-pestana-16.png", "activos/icono-pestana-32.png", "activos/icono-app-180.png"];
 const EXT = /\.(?:html|js|mjs|css|ttf|jpg|png|webmanifest)$/;
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ESTATICOS)).then(() => self.skipWaiting())); });

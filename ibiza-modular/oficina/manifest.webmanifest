@@ -8,6 +8,6 @@
   "background_color": "#FFFFFF",
   "theme_color": "#014397",
   "icons": [
-    { "src": "activos/icono-ibiza-modular.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    { "src": "activos/icono-app-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }
