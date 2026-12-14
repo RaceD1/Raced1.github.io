@@ -1,20 +1,20 @@
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'evaristo', jueves: false, alta: '', generadas: {}, modal: '', aDia: 24, aDesde: '8:00', aHasta: '16:00', aExtra: '0', aObra: '', aCal: false, anotado: null, fMot: 'medico', fJust: 'si', fOtroTxt: '' }; }
+  constructor(props) { super(props); this.state = { sel: 'casimiro', jueves: false, alta: '', generadas: {}, modal: '', aDia: 24, aDesde: '8:00', aHasta: '16:00', aExtra: '0', aObra: '', aCal: false, anotado: null, fMot: 'medico', fJust: 'si', fOtroTxt: '' }; }
   renderVals() {
     const s = this.state;
     const ok = s.jueves;
     const SAL = { marca: '✓', bg: '#E7F3EA', c: '#1B5E2F', borde: '2px solid #1B5E2F' };
     const NO = { marca: '◷', bg: '#FFF4E0', c: '#6B3A00', borde: '2px solid #B45309' };
     const P = [
-      { id: 'evaristo', nombre: 'Raúl', salio: ok, titulo: 'salió ahora', detalle: 'falta confirmar el jueves 19, que lleva aviso', puedeJueves: !ok },
       { id: 'casimiro', nombre: 'Dani', salio: true, titulo: 'salió el lunes 23' },
       { id: 'baltasar', nombre: 'Mateo', salio: true, titulo: 'salió el lunes 23' },
-      { id: 'teodoro', nombre: 'Pablo', salio: true, titulo: 'salió el lunes 23', cambios: 'el martes 24 confirmaste una corrección de esta semana' },
-      { id: 'rogelio', nombre: 'Elías', salio: false, detalle: 'falta aceptar la nota del miércoles 18', irTxt: 'Ir al miércoles 18', irHref: 'Dia.html' },
       { id: 'trabL', nombre: 'Hugo', salio: true, titulo: 'salió el lunes 23' },
-      { id: 'nicasio', nombre: 'Álvaro', salio: false, detalle: 'le falta la obra al viernes 20', irTxt: 'Ir a Por completar', irHref: 'PorCompletar.html' },
       { id: 'anselmo', nombre: 'Iván', salio: true, titulo: 'salió el lunes 23' },
-      { id: 'hilario', nombre: 'Gael', salio: true, titulo: 'salió el lunes 23' } ];
+      { id: 'hilario', nombre: 'Gael', salio: true, titulo: 'salió el lunes 23' },
+      { id: 'teodoro', nombre: 'Pablo', salio: true, titulo: 'salió el lunes 23', cambios: 'el martes 24 confirmaste una corrección de esta semana' },
+      { id: 'nicasio', nombre: 'Álvaro', salio: false, detalle: 'le falta la obra al viernes 20', irTxt: 'Ir a Por completar', irHref: 'PorCompletar.html' },
+      { id: 'rogelio', nombre: 'Elías', salio: false, detalle: 'falta aceptar la nota del miércoles 18', irTxt: 'Ir al miércoles 18', irHref: 'Dia.html' },
+      { id: 'evaristo', nombre: 'Raúl', salio: ok, titulo: 'salió ahora', detalle: 'falta confirmar el jueves 19, que lleva aviso', puedeJueves: !ok } ];
     const tabs = P.map((x) => {
       const e = x.salio ? SAL : NO;
       const sel = s.sel === x.id;

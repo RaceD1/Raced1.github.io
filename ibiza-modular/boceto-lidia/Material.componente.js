@@ -3,9 +3,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const MAT = [
-      { id: 'm1', quien: 'Raúl', dia: 'martes 24', cuando: 'martes 24, 12:10', tipo: 'foto con texto', esFoto: true, texto: '[el texto de la foto, tal cual]' },
-      { id: 'm2', quien: 'Elías', dia: 'martes 24', cuando: 'martes 24, 17:12', tipo: 'nota de voz', esVoz: true, texto: '[lo que dice la nota, escrito tal cual]' },
       { id: 'm3', quien: 'Álvaro', dia: 'martes 24', cuando: 'martes 24, 13:20', tipo: 'texto', texto: '[el mensaje, tal cual]' },
+      { id: 'm2', quien: 'Elías', dia: 'martes 24', cuando: 'martes 24, 17:12', tipo: 'nota de voz', esVoz: true, texto: '[lo que dice la nota, escrito tal cual]' },
+      { id: 'm1', quien: 'Raúl', dia: 'martes 24', cuando: 'martes 24, 12:10', tipo: 'foto con texto', esFoto: true, texto: '[el texto de la foto, tal cual]' },
       { id: 'm0', quien: 'Pablo', dia: 'lunes 23', cuando: 'lunes 23, 16:45', tipo: 'foto', esFoto: true, texto: '[sin texto]', yaVisto: 'Visto por ti el martes a las 9:05', yaFactura: 'Pasada a Facturas por ti el martes 24, 9:10, con origen «Telegram · Pablo». Está en «Por confirmar».' } ];
     const material = MAT.filter((m) => (!s.quien || m.quien === s.quien) && (!s.dia || m.dia === s.dia)).map((m) => {
       const visto = !!m.yaVisto || !!s.vistos[m.id];
@@ -22,7 +22,7 @@ class Component extends DCLogic {
     const st = (on) => on ? 'background:#014397;color:#FFFFFF;border:2px solid #014397' : 'background:#FFFFFF;color:#014397;border:2px solid #014397';
     const opc = (vals, campo) => [''].concat(vals).map((v) => ({ n: v || 'Todos', on: s[campo] === v, st: st(s[campo] === v), elegir: () => this.setState({ [campo]: v }) }));
     return { material, nNuevos, todoVisto: nNuevos === 0, verVolver: s.volver, ocultarVolver: () => this.setState({ volver: false }),
-      fQuien: opc(['Raúl', 'Elías', 'Álvaro', 'Pablo'], 'quien'), fDia: opc(['martes 24', 'lunes 23'], 'dia'),
+      fQuien: opc(['Álvaro', 'Elías', 'Raúl', 'Pablo'], 'quien'), fDia: opc(['martes 24', 'lunes 23'], 'dia'),
       hayFiltro: !!(s.quien || s.dia), nVisibles: material.length, nTotal: MAT.length, quitar: () => this.setState({ quien: '', dia: '' }) };
   }
 }
