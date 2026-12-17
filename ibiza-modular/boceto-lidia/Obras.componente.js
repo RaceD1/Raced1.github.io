@@ -14,8 +14,8 @@ class Component extends DCLogic {
       { id: 'obra2', nombre: 'Las Lomas', ref: 'O-007', ultima: 'jueves 12', pend: false, desde: 'desde el lunes 9 de noviembre' } ];
     const ARCH = [
       { id: 'obraC', nombre: 'Centros Modelo', ref: '', ultima: 'viernes 30 de octubre', cuando: 'lunes 2 de noviembre' },
-      { id: 'obraP', nombre: 'Parque Ejemplo', ref: '', ultima: 'jueves 22 de octubre', cuando: 'lunes 26 de octubre' },
-      { id: 'obraG', nombre: 'Estación Ejemplo', ref: '', ultima: 'viernes 9 de octubre', cuando: 'lunes 12 de octubre' } ];
+      { id: 'obraP', nombre: 'Parque Sa Talaia', ref: '', ultima: 'jueves 22 de octubre', cuando: 'lunes 26 de octubre' },
+      { id: 'obraG', nombre: 'Estación Es Codolar', ref: '', ultima: 'viernes 9 de octubre', cuando: 'lunes 12 de octubre' } ];
     const activasBase = O.filter((x) => !s.archivadas.includes(x.id)).concat(ARCH.filter((x) => s.vueltas.includes(x.id)).map((x) => ({ ...x, pend: false, desde: '' })));
     const activas = activasBase.map((x) => { const e = x.pend ? PEN : OK; const sel = s.sel === x.id;
       return { nombre: x.nombre, ref: x.ref, refTxt: x.ref ? '· ' + x.ref : '', ultima: x.ultima, sel, marca: e.marca, bg: e.bg, c: e.c, borde: e.borde,
@@ -88,9 +88,7 @@ class Component extends DCLogic {
       abrirCorreo: () => this.setState({ paso: 'correo' }), volverBotones: () => this.setState({ paso: 'botones' }),
       enviar: () => this.setState({ paso: 'enviado' }),
       corteRotulo: meta ? 'Facturado hasta el ' + meta.hasta : 'Todavía no hay ningún corte',
-      corteQuien: meta ? meta.quien : 'Cuentan todas las horas desde que empezó la obra.',
-      leyendaCuenta: (s.vista === 'activas' && meta && x.id === 'obraA') ? 'Desde el ' + meta.desde + ', el día siguiente al corte.' : 'La obra entera, desde que empezó.',
-      cuentaDesde: meta ? 'Las horas de abajo cuentan desde el ' + meta.desde + ', de cero. Lo anterior está en «Tramos anteriores».' : 'Las horas de abajo cuentan desde que empezó la obra. «Cerrar tramo» pone el corte; también lo pone la factura que hace Clara.',
+      corteQuien: meta ? meta.quien : '',
       puedeCerrar: s.corte !== 'nuevo' && s.corte !== 'unico', puedeDeshacer: s.corte !== 'ninguno',
       abrirCerrar: () => this.setState({ modal: 'cerrar' }),
       cerrarTramo: () => this.setState({ modal: '', corte: s.corte === 'ninguno' ? 'unico' : 'nuevo' }),

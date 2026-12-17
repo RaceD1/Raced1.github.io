@@ -64,12 +64,12 @@ a{color:#014397}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px">
 <h1 style="margin:0;font-size:22px">{{ titulo }}</h1>
 <div style="flex:1 1 auto"></div>
-<label class="campo" style="flex-direction:row;align-items:center;gap:8px">Buscar obra<input type="text" placeholder="Nombre o referencia" style="width:220px"></label>
+<label class="campo" style="flex-direction:row;align-items:center;gap:8px"><input type="text" placeholder="Buscar obra" style="width:220px"></label>
 <button class="btn btn-sec" type="button" onClick="{{ verArchivadas }}">{{ txtArchivadas }}</button>
 </div>
 
 <sc-if value="{{ enActivas }}" hint-placeholder-val="{{ true }}">
-<div class="et" style="color:#3D4451">Obras activas · las de horas más recientes, primero</div>
+<div class="et" style="color:#3D4451">Obras activas</div>
 <div class="oactivas" role="tablist" aria-label="Obras activas">
 <sc-for list="{{ activas }}" as="t" hint-placeholder-count="7">
 <button class="ocard" type="button" role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.elegir }}" style="background:{{ t.bg }};color:{{ t.c }};border:{{ t.borde }};outline:{{ t.outline }};outline-offset:2px"><span style="font-weight:700"><span aria-hidden="true">{{ t.marca }}</span> {{ t.nombre }}</span><span style="font-size:12px">últimas horas: {{ t.ultima }} <span style="font-size:11px;opacity:.8">{{ t.refTxt }}</span></span></button>
@@ -78,7 +78,7 @@ a{color:#014397}
 </sc-if>
 
 <sc-if value="{{ enArchivadas }}" hint-placeholder-val="{{ false }}">
-<div class="et" style="color:#3D4451">Obras archivadas · si llegan horas nuevas, vuelven solas a activas</div>
+<div class="et" style="color:#3D4451">Obras archivadas</div>
 <div style="display:flex;flex-direction:column">
 <sc-for list="{{ archivadas }}" as="a" hint-placeholder-count="4">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 12px;border-bottom:1px solid #DDE1E7">
@@ -105,7 +105,7 @@ a{color:#014397}
 
 <sc-if value="{{ mArchivar }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:2px solid #014397;border-radius:8px;background:#F7F9FC;font-size:14px">
-<span>¿Archivar {{ o.nombre }}? Deja de salir arriba y en la lista de obras de los trabajadores. Si llegan horas nuevas, vuelve sola a activas.</span>
+<span>¿Archivar {{ o.nombre }}?</span>
 <button class="btn btn-pri" type="button" onClick="{{ archivar }}">Sí, archivar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">No</button>
 </div>
 </sc-if>
@@ -119,7 +119,6 @@ a{color:#014397}
 <sc-if value="{{ puedeDeshacer }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sec" type="button" onClick="{{ deshacerCorte }}">Deshacer el corte</button></sc-if>
 <sc-if value="{{ puedeCerrar }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" type="button" onClick="{{ abrirCerrar }}">Cerrar tramo</button></sc-if>
 </div>
-<div style="font-size:14px;color:#3D4451;line-height:1.5">{{ cuentaDesde }}</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px">
 <div style="padding:8px 14px;border-radius:10px;background:#EEF6F0"><div style="font-size:13px;font-weight:700;color:#1B5E2F">Oficial · confirmadas</div><div style="font-size:20px;font-weight:700">{{ totOfi }}</div><div style="font-size:12px;color:#3D4451">Raúl, Mateo y Pablo</div></div>
 <div style="padding:8px 14px;border-radius:10px;background:#EEF6F0"><div style="font-size:13px;font-weight:700;color:#1B5E2F">Peones · confirmadas</div><div style="font-size:20px;font-weight:700">{{ totPeo }}</div><div style="font-size:12px;color:#3D4451">Dani y Hugo</div></div>
@@ -131,7 +130,7 @@ a{color:#014397}
 <div role="columnheader">Día</div>
 <sc-for list="{{ trab }}" as="w" hint-placeholder-count="5"><div role="columnheader" class="num">{{ w }}</div></sc-for>
 <div role="columnheader" class="num">Total</div>
-<div role="columnheader">Trabajo del día (lo que dijeron)</div>
+<div role="columnheader">Trabajo del día</div>
 </div>
 <sc-for list="{{ dias }}" as="d" hint-placeholder-count="9">
 <div role="row" class="ofila" style="border-bottom:1px solid #DDE1E7">
@@ -146,13 +145,13 @@ a{color:#014397}
 <div role="cell" style="color:#1B5E2F">✓ Confirmado</div>
 <sc-for list="{{ totConf }}" as="c" hint-placeholder-count="5"><div role="cell" class="num">{{ c }}</div></sc-for>
 <div role="cell" class="num">{{ granConf }}</div>
-<div role="cell" style="font-size:14px;font-weight:400">Es lo que va al resumen.</div>
+<div role="cell" style="font-size:14px;font-weight:400"></div>
 </div>
 <div role="row" class="ofila" style="background:#FFF9EE;font-weight:700;color:#6B3A00">
 <div role="cell">◷ Pendiente</div>
 <sc-for list="{{ totPend }}" as="c" hint-placeholder-count="5"><div role="cell" class="num">{{ c }}</div></sc-for>
 <div role="cell" class="num">{{ granPend }}</div>
-<div role="cell" style="font-size:14px;font-weight:400">Aún no cuenta ni se suma.</div>
+<div role="cell" style="font-size:14px;font-weight:400"></div>
 </div>
 </div>
 </div>
@@ -161,12 +160,11 @@ a{color:#014397}
 <div style="display:flex;flex-direction:column;gap:6px;padding:10px 14px;border:2px dashed #B45309;border-radius:10px;background:#FFFBEB">
 <div style="font-size:15px;font-weight:700;color:#6B3A00">De antes del corte, aparte: no se facturaron</div>
 <sc-for list="{{ aparte }}" as="a" hint-placeholder-count="1"><div style="font-size:14px;line-height:1.5">{{ a.txt }}</div></sc-for>
-<div style="font-size:13px;color:#3D4451">No cuentan en este tramo ni en los totales de arriba. El resumen de horas las enseña aparte para que Clara lo sepa.</div>
 </div>
 </sc-if>
 
 <div style="display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><button class="btn btn-sec" type="button" onClick="{{ verTramos }}" aria-expanded="{{ tramosAbiertos }}">{{ txtTramos }}</button><span style="font-size:13px;color:#3D4451">Lo facturado antes del corte se consulta aquí; no suma a lo de arriba.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><button class="btn btn-sec" type="button" onClick="{{ verTramos }}" aria-expanded="{{ tramosAbiertos }}">{{ txtTramos }}</button></div>
 <sc-if value="{{ tramosAbiertos }}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{ anteriores }}" as="t" hint-placeholder-count="1">
 <div style="display:flex;flex-direction:column;border:2px solid #C9CED6;border-radius:10px;overflow-x:auto">
@@ -184,7 +182,7 @@ a{color:#014397}
 <div role="cell" style="color:#1B5E2F">✓ Confirmado</div>
 <sc-for list="{{ t.tot }}" as="c" hint-placeholder-count="5"><div role="cell" class="num">{{ c }}</div></sc-for>
 <div role="cell" class="num">{{ t.gran }}</div>
-<div role="cell" style="font-size:14px;font-weight:400">Lo que se facturó en este tramo.</div>
+<div role="cell" style="font-size:14px;font-weight:400"></div>
 </div>
 </div>
 </div>
@@ -199,14 +197,14 @@ a{color:#014397}
 </sc-if>
 
 <section aria-label="Qué quiere decir cada color" style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#2F3640;padding-top:8px;border-top:1px solid #DDE1E7">
-<span>✓ Confirmado: cuenta</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFF4E0;border:1px solid #B45309;vertical-align:-1px"></span> ◷ Pendiente: aún no cuenta</span><span>{{ leyendaCuenta }} Solo salen los días con horas en esta obra; el taller no.</span>
+<span>✓ Confirmado: cuenta</span><span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FFF4E0;border:1px solid #B45309;vertical-align:-1px"></span> ◷ Pendiente: aún no cuenta</span>
 </section>
 
 <sc-if value="{{ mCerrar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Cerrar tramo de Almacén Alfa">
 <div><span style="font-size:20px;font-weight:700;color:#1A1D21">Almacén Alfa</span><span style="font-size:14px;font-weight:400;color:#4A515C"> · O-004</span></div>
 <div style="font-size:17px;font-weight:700">¿Cerrar el tramo hasta el martes 24 de noviembre?</div>
-<div style="font-size:14px;line-height:1.6">Queda «Facturado hasta el martes 24 de noviembre», el último día con horas. Desde el miércoles 25 las horas cuentan de cero aquí y en el resumen; lo anterior se ve en «Tramos anteriores». El corte solo avanza y se puede deshacer. Queda a tu nombre y con la hora.</div>
-<div style="padding:8px 10px;border:1px solid #B45309;font-size:14px;line-height:1.5;color:#6B3A00">Hay 30 h sin confirmar de antes de esa fecha: Raúl, el jueves 19; Dani y Mateo, el lunes 23; Mateo, el martes 24. Si las confirmas después, saldrán aparte, marcadas «de antes del corte».</div>
+
+<div style="padding:8px 10px;border:1px solid #B45309;font-size:14px;line-height:1.5;color:#6B3A00">Hay 30 h sin confirmar de antes de esa fecha: Raúl, el jueves 19; Dani y Mateo, el lunes 23; Mateo, el martes 24.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrarTramo }}">✓ Cerrar el tramo</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
@@ -218,7 +216,7 @@ a{color:#014397}
 <div style="text-align:right;font-size:12px;color:#3D4451">Resumen de horas<br>sacado el lunes 30 de noviembre</div>
 </div>
 <div style="font-size:18px;font-weight:700">Almacén Alfa <span style="font-weight:400;font-size:11px;color:#5B6370">· O-004</span></div>
-<div style="font-size:13px;color:#3D4451">{{ rTitulo }} Solo las horas confirmadas, por trabajador y día.</div>
+<div style="font-size:13px;color:#3D4451">{{ rTitulo }}</div>
 <div style="border:1px solid #9AA3AF">
 <div class="rfila" style="background:#F2F5FA;font-weight:700;border-bottom:2px solid #014397"><div>Día</div><sc-for list="{{ trab }}" as="w" hint-placeholder-count="5"><div class="num">{{ w }}</div></sc-for><div class="num">Total</div></div>
 <sc-for list="{{ rDias }}" as="d" hint-placeholder-count="8"><div class="rfila" style="border-bottom:1px solid #DDE1E7"><div>{{ d.dia }}</div><sc-for list="{{ d.celdas }}" as="c" hint-placeholder-count="5"><div class="num">{{ c }}</div></sc-for><div class="num" style="font-weight:700">{{ d.total }}</div></div></sc-for>

@@ -58,13 +58,9 @@ a{color:#014397}
 </div>
 </sc-if>
 
-<div>
-<h1 style="margin:0;font-size:22px">● Material</h1>
-<p style="margin:6px 0 0;font-size:15px">Lo que mandan sobre material, tal como llegó. Búscalo por trabajador, por día o por lo que dice.</p>
-</div>
 
 <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">
-<label class="campo" style="flex-direction:row;align-items:center;gap:10px">Buscar en lo que dicen<input type="text" placeholder="Una palabra del texto o de la nota de voz" style="flex:1;max-width:520px"></label>
+<label class="campo" style="flex-direction:row;align-items:center;gap:10px"><input type="text" placeholder="Buscar en lo que dicen" style="flex:1;max-width:520px"></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Trabajador</span>
 <sc-for list="{{ fQuien }}" as="f" hint-placeholder-count="5"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
 </div>
@@ -82,7 +78,7 @@ a{color:#014397}
 <strong style="font-size:17px">{{ m.quien }}</strong>
 </div>
 <div style="font-size:14px;color:#3D4451">{{ m.cuando }} · {{ m.tipo }}</div>
-<sc-if value="{{ m.esFoto }}" hint-placeholder-val="{{ false }}"><div style="position:relative"><div role="img" aria-label="Foto del material" style="height:180px;border-radius:8px;background:#E9EDF2;display:flex;align-items:center;justify-content:center;color:#3D4451;font-size:14px">[la foto, tal cual]</div><a class="btn btn-sec ico" href="#" download="" aria-label="Descargar la foto a tu ordenador" title="Descargar" style="position:absolute;top:8px;right:8px;width:44px;min-width:44px;height:44px;min-height:44px;font-size:16px">↓</a></div></sc-if>
+<sc-if value="{{ m.esFoto }}" hint-placeholder-val="{{ false }}"><div style="position:relative"><div role="img" aria-label="Foto del material" style="height:180px;border-radius:8px;background:#E9EDF2;display:flex;align-items:center;justify-content:center;color:#3D4451;font-size:14px"></div><a class="btn btn-sec ico" href="#" download="" aria-label="Descargar la foto a tu ordenador" title="Descargar" style="position:absolute;top:8px;right:8px;width:44px;min-width:44px;height:44px;min-height:44px;font-size:16px">↓</a></div></sc-if>
 <sc-if value="{{ m.esVoz }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:700;color:#3D4451">Nota de voz · 0:21 · lo que dice:</div></sc-if>
 <div style="font-size:15px;color:#3D4451;font-style:italic">{{ m.texto }}</div>
 <sc-if value="{{ m.nuevo }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" type="button" onClick="{{ m.ver }}">✓ Ya lo he visto</button></sc-if>

@@ -2,8 +2,8 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { conf: {}, sel: 'casimiro', modal: '', obraOk: false, dudosaOk: false, oModo: 'alta', oElegida: '', dElegida: 'obra3', aDia: 24, aDesde: '8:00', aHasta: '16:00', aExtra: '0', aObra: '', aCal: false, anotado: null }; }
   renderVals() {
     const s = this.state, conf = s.conf;
-    const nv = (h, dur, extra) => ({ h, voz: true, dur, dijo: '[transcripción de la nota, tal cual]', ...(extra || {}) });
-    const tx = (h, extra) => ({ h, texto: true, dijo: '[el mensaje, tal cual]', ...(extra || {}) });
+    const nv = (h, dur, extra) => ({ h, voz: true, dur, dijo: '', ...(extra || {}) });
+    const tx = (h, extra) => ({ h, texto: true, dijo: '', ...(extra || {}) });
     const as = (h, dijo) => ({ h, asis: true, dijo });
     const base = [
       { id: 'casimiro', nombre: 'Dani', estado: 'pendiente',
@@ -14,14 +14,14 @@ class Component extends DCLogic {
       { id: 'hilario', nombre: 'Gael', estado: 'nada', tramos: [], total: '—', reparto: 'no mandó horas ni falta', avisos: [] },
       { id: 'baltasar', nombre: 'Mateo', estado: 'pendiente',
         tramos: [ { h: '8:00–17:30', obra: 'Almacén Alfa', con: 'con Pablo', autor: 'él', rect: 'antes 8:00–16:00, 8 h · lo cambió Mateo a las 18:40' } ],
-        notas: [ nv('16:05', '0:24'), nv('16:07', '0:11'), nv('18:40', '0:16', { corrige: true }), nv('18:42', '0:07') ],
+        notas: [ nv('16:05', '0:24', { dijo: 'Hoy en Almacén Alfa con Pablo, desde las 8 hasta las 4.' }), nv('16:07', '0:11', { dijo: 'Perdona, hemos terminado un poco más tarde de las 4.' }), nv('18:40', '0:16', { corrige: true, dijo: 'Corrijo lo de antes: hoy hemos salido a las cinco y media.' }), nv('18:42', '0:07', { dijo: 'Los dos, Pablo y yo, en Almacén Alfa.' }) ],
         total: '9,5 h', reparto: 'extra 1,5', avisos: [] },
-      { id: 'anselmo', nombre: 'Iván', estado: 'falta', tramos: [], notas: [ tx('7:45') ], nota: '«asuntos propios», todo el día', esFalta: true, total: '0 h', reparto: 'falta con motivo', avisos: [] },
+      { id: 'anselmo', nombre: 'Iván', estado: 'falta', tramos: [], notas: [ tx('7:45', { dijo: 'Hoy no voy, asuntos propios. Todo el día.' }) ], nota: '«asuntos propios», todo el día', esFalta: true, total: '0 h', reparto: 'falta con motivo', avisos: [] },
       { id: 'evaristo', nombre: 'Raúl', estado: 'pendiente',
         tramos: [ { h: '8:30–12:00', obra: s.dudosaOk ? 'Piso Azul' : '«el piso»', dudosa: !s.dudosaOk, con: 'con Dani', autor: 'él', voz: true },
                   { h: '13:30–16:00', obra: 'Nave Beta', con: 'con Dani', autor: 'él', auto: 'el texto de las 18:20 dice lo mismo que el de las 18:05, ahora con la obra.' } ],
         total: '6 h', reparto: 'extra −2', resta: true, material: '1 foto de material',
-        notas: [ nv('17:38', '0:09'), nv('17:40', '0:21', { dijo: '[transcripción de la nota, tal cual: dice «el piso» sin decir cuál]' }), as('17:41', 'ACLARACIÓN DE HORAS\n\n1. ¿En qué piso estuviste por la mañana?\nA. Piso Azul\nB. Piso Verde\nC. Otra obra'), tx('18:05', { dijo: 'por la tarde 2 horas y media' }), as('18:06', 'ACLARACIÓN DE HORAS\n\n1. ¿En qué obra estuviste por la tarde?\nA. Nave Beta\nB. Almacén Alfa\nC. Otra obra'), tx('18:20', { dijo: 'por la tarde de 13:30 a 16:00 en Nave Beta con Dani' }) ],
+        notas: [ nv('17:38', '0:09', { dijo: 'Hoy por la mañana en el piso con Dani.' }), nv('17:40', '0:21', { dijo: 'Esta mañana estuve en el piso, de 8:30 a 12:00.' }), as('17:41', 'ACLARACIÓN DE HORAS\n\n1. ¿En qué piso estuviste por la mañana?\nA. Piso Azul\nB. Piso Verde\nC. Otra obra'), tx('18:05', { dijo: 'por la tarde 2 horas y media' }), as('18:06', 'ACLARACIÓN DE HORAS\n\n1. ¿En qué obra estuviste por la tarde?\nA. Nave Beta\nB. Almacén Alfa\nC. Otra obra'), tx('18:20', { dijo: 'por la tarde de 13:30 a 16:00 en Nave Beta con Dani' }) ],
         avisos: s.dudosaOk ? [] : [ { t: '«el piso» no dice cuál es. A la pregunta de las 17:41 no ha contestado (lo que mandó después es de la tarde): elige la obra.', k: 'aviso' } ],
         bloqueoTxt: s.dudosaOk ? '' : 'Se confirma cuando elijas la obra.' },
       { id: 'rogelio', nombre: 'Elías', estado: 'pendiente',
@@ -29,16 +29,16 @@ class Component extends DCLogic {
         notas: [ tx('16:00', { dijo: 'hoy 5 horas en el taller' }), as('16:01', 'ACLARACIÓN DE HORAS\n\n1. ¿A qué hora empezaste y a qué hora terminaste en el taller?'), tx('17:05', { dijo: 'de 8 a 11 gestiones y de 11 a 17 en el taller, 6 horas' }) ], nota: '«gestiones de 8 a 11»', notaFalta: true, total: '6 h', reparto: 'extra −2', resta: true, material: '1 nota de voz de material',
         avisos: [ { t: 'Hay una falta y también horas: «gestiones de 8 a 11» y 6 h en el taller.', k: 'aviso' }, { t: 'El texto de las 16:00 decía 5 h en el taller, sin horario, y el de las 17:05 dice 11:00–17:00, 6 h. No se sabe si son las mismas horas: está en Por completar.', k: 'aviso' } ] },
       { id: 'nicasio', nombre: 'Álvaro', estado: 'pendiente',
-        tramos: [ { h: '8:00–13:00', obra: s.obraOk ? 'Casa Pinar' : 'Casa Pinar', nueva: !s.obraOk, con: 'solo', autor: 'él' } ], notas: [ nv('13:30', '0:12') ],
+        tramos: [ { h: '8:00–13:00', obra: s.obraOk ? 'Casa Pinar' : 'Casa Pinar', nueva: !s.obraOk, con: 'solo', autor: 'él' } ], notas: [ nv('13:30', '0:12', { dijo: 'Estuve en Casa Pinar de 8 a 13, solo. Se puso a llover y paré.' }) ],
         nota: '«llueve»', notaFalta: true, total: '5 h', reparto: 'extra −3', resta: true,
         avisos: [ { t: 'Hay una falta y también horas: «llueve» y 5 h en Casa Pinar.', k: 'aviso' } ].concat(s.obraOk ? [] : [ { t: 'Casa Pinar no está en la lista de obras.', k: 'aviso' } ]),
         bloqueoTxt: s.obraOk ? '' : 'Se confirma cuando des de alta la obra o elijas otra.' },
       { id: 'trabL', nombre: 'Hugo', estado: 'nada',
         tramos: [ { h: '8:00–16:00', obra: 'Nave Beta', con: 'con Elías', autor: 'él', tachado: true, rect: 'antes 8 h, ahora anulado · lo anuló el asistente a las 18:20, tras un mensaje de Hugo' } ],
-        notas: [ tx('16:10'), tx('18:20') ], total: '0 h', reparto: 'anulado', avisos: [] },
+        notas: [ tx('16:10', { dijo: 'Hoy en Nave Beta con Elías, de 8 a 4.' }), tx('18:20', { dijo: 'Perdón, me he equivocado: hoy no trabajé.' }) ], total: '0 h', reparto: 'anulado', avisos: [] },
       { id: 'teodoro', nombre: 'Pablo', estado: 'confirmado', trasConf: true,
         tramos: [ { h: '8:00–17:30', obra: 'Almacén Alfa', con: 'con Mateo', autor: 'él' } ],
-        notas: [ nv('16:20', '0:18') ],
+        notas: [ nv('16:20', '0:18', { dijo: 'Hoy en Almacén Alfa con Mateo, de 8 a 5 y media.' }) ],
         total: '9,5 h', reparto: 'extra 1,5', avisos: [ { t: 'Pablo propone cambiar lo que confirmaste: de 9,5 h a 8 h (8:00–16:00). Decide en Cambios.', k: 'cambio' } ] } ];
     const EST = {
       confirmado: { t: 'Confirmado', m: '✓', bg: '#E7F3EA', c: '#1B5E2F', b: '2px solid #1B5E2F' },
@@ -62,12 +62,12 @@ class Component extends DCLogic {
         tramos: r.tramos.map((t) => ({ ...t, tachado: t.tachado ? 'line-through' : 'none', nueva: !!t.nueva, dudosa: !!t.dudosa, rect: !!t.rect, rectTxt: t.rect || '', auto: !!t.auto, autoTxt: t.auto || '' })),
         notas: (r.notas || []).map((n, k) => { return { ...n, voz: !!n.voz, texto: !!n.texto, asis: !!n.asis, corrige: !!n.corrige, dur: n.dur || '', estilo: n.asis ? 'normal' : 'italic', color: n.asis ? '#014397' : '#3D4451' }; }),
         hayNotas: (r.notas || []).length > 0, nombreMay: r.nombre.toUpperCase(),
-        notasTxt: (() => { const N = r.notas || []; const v = N.filter((n) => n.voz).length, a = N.filter((n) => n.asis).length, m = N.length - v - a; const p = [v ? v + (v === 1 ? ' nota de voz' : ' notas de voz') : '', m ? m + (m === 1 ? ' mensaje' : ' mensajes') : '', a ? a + (a === 1 ? ' pregunta del asistente' : ' preguntas del asistente') : ''].filter(Boolean); return (p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p.join('')) + ', por orden de llegada'; })(),
+        notasTxt: (() => { const N = r.notas || []; const v = N.filter((n) => n.voz).length, a = N.filter((n) => n.asis).length, m = N.length - v - a; const p = [v ? v + (v === 1 ? ' nota de voz' : ' notas de voz') : '', m ? m + (m === 1 ? ' mensaje' : ' mensajes') : '', a ? a + (a === 1 ? ' pregunta del asistente' : ' preguntas del asistente') : ''].filter(Boolean); return (p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p.join('')); })(),
         borrador: r.id === 'evaristo' ? '¿Me puedes confirmar en qué piso trabajaste el martes 24 de noviembre, de 8:30 a 12:00?' : '¿Me puedes confirmar las horas del martes 24 de noviembre?',
         avisos: estado === 'confirmado' && !r.trasConf ? [] : r.avisos.map((a) => ({ t: a.t, ...AV[a.k] })),
         rColor: r.resta ? '#9B1C1C' : '#1A1D21',
         dos: r.dos || [], tieneDos: !!r.dos && estado === 'pendiente',
-        tieneNota: !!r.nota, notaEt: (r.esFalta || r.notaFalta) ? 'Falta · se acepta al confirmar ·' : 'Nota del día · se acepta al confirmar ·', tieneMat: !!r.material,
+        tieneNota: !!r.nota, notaEt: (r.esFalta || r.notaFalta) ? 'Falta ·' : 'Nota del día ·', tieneMat: !!r.material,
         provisional: estado !== 'confirmado' && estado !== 'nada',
         puede: (estado === 'pendiente' || estado === 'falta') && !verCambio && !bloqueo,
         confirmarTxt: r.esFalta ? 'Aceptar la falta de ' + r.nombre : 'Confirmar el día de ' + r.nombre,
@@ -75,7 +75,6 @@ class Component extends DCLogic {
         editable: !verCambio && estado !== 'confirmado',
         corregirTxt: 'Corregir', puedeCorregir: r.tramos.length > 0,
         cEnt: t0.h ? t0.h.split('–')[0] : '', cSal: t0.h ? t0.h.split('–')[1] : '', cObra: t0.obra || '', cCon: t0.con ? t0.con.replace('con ', '') : '',
-        cAviso: r.tramos.length > 0 ? 'No se borra nada: queda como corrección y el día sale como cambiado.' : 'Lo que anotas tú entra ya confirmado.',
         sinAviso: estado === 'pendiente' && r.avisos.length === 0 && !bloqueo,
         elegir: () => this.setState({ sel: r.id }),
         confirmar: () => this.setState({ conf: { ...s.conf, [r.id]: true } }) };

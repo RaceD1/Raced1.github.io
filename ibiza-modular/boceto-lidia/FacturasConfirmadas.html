@@ -38,7 +38,6 @@ a{color:#014397}
 .nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
 .et{font-size:13px;font-weight:700}
 .btn-s{min-height:34px;padding:0 10px;font-size:13px}
-.hueco{border:2px dashed #5B6370;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;color:#2F3640;background:#FBFBFC}
 .chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;box-sizing:border-box}
 .fila{display:grid;grid-template-columns:minmax(180px,1.6fr) 110px 100px 100px 110px 150px 130px 150px 70px;align-items:center;gap:0 10px;padding:8px 10px;border-bottom:1px solid #DDE1E7;font-size:14px}
 </style>
@@ -57,7 +56,6 @@ a{color:#014397}
 <main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px">
-<h1 style="margin:0;font-size:22px">Facturas de compra · confirmadas</h1>
 <div style="flex:1 1 auto"></div>
 <nav aria-label="Facturas" style="display:flex;flex-wrap:wrap;gap:8px">
 <a class="tab" href="Facturas.html" style="background:#FFFFFF;color:#014397;border:2px solid #014397;text-decoration:none">◷ Por confirmar <span class="n">6</span></a>
@@ -67,13 +65,13 @@ a{color:#014397}
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:10px">
-<div style="padding:8px 14px;border-radius:10px;background:#FFF4E0;border:2px solid #B45309"><div style="font-size:13px;font-weight:700;color:#6B3A00">◷ Por pagar</div><div style="font-size:20px;font-weight:700">{{ totPor }}</div><div style="font-size:12px;color:#3D4451">{{ nPor }} facturas · con lo que ves ahora</div></div>
+<div style="padding:8px 14px;border-radius:10px;background:#FFF4E0;border:2px solid #B45309"><div style="font-size:13px;font-weight:700;color:#6B3A00">◷ Por pagar</div><div style="font-size:20px;font-weight:700">{{ totPor }}</div></div>
 <div style="padding:8px 14px;border-radius:10px;background:#E7F3EA;border:2px solid #1B5E2F"><div style="font-size:13px;font-weight:700;color:#1B5E2F">● Pagadas</div><div style="font-size:20px;font-weight:700">{{ totPag }}</div><div style="font-size:12px;color:#3D4451">{{ nPag }} facturas · con lo que ves ahora</div></div>
 <div style="padding:8px 14px;border-radius:10px;background:#F2F5FA;border:2px solid #C9CED6"><div style="font-size:13px;font-weight:700;color:#014397">Vencen pronto</div><div style="font-size:20px;font-weight:700">{{ nVence }}</div><div style="font-size:12px;color:#3D4451">por pagar, hasta el 30 de noviembre</div></div>
 </div>
 
 <div style="display:flex;flex-direction:column;gap:10px;padding:12px 16px;border:2px solid #C9CED6;border-radius:12px">
-<label class="campo" style="flex-direction:row;align-items:center;gap:10px">Buscar<input type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Proveedor, número, empresa o importe" style="flex:1;max-width:520px"></label>
+<label class="campo" style="flex-direction:row;align-items:center;gap:10px"><input type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Buscar proveedor, número, empresa o importe" style="flex:1;max-width:520px"></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="et" style="color:#3D4451">Ver</span>
 <sc-for list="{{ fVista }}" as="f" hint-placeholder-count="3"><button class="tab" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.elegir }}" style="{{ f.st }}">{{ f.n }}</button></sc-for>
 </div>
@@ -116,22 +114,14 @@ a{color:#014397}
 
 <sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">Ninguna factura cumple lo que has pedido.</div></sc-if>
 
-<sc-if value="{{ huecos }}" hint-placeholder-val="{{ true }}">
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
-<div class="hueco"><strong>Las de Amazon · por confirmar con Marta (pregunta 73).</strong> Aquí salen en sus tres grupos (sueltas, INTRA COM y EXTRA COM). Falta saber cada cuánto las bajarías a la carpeta: cada semana o una vez al mes.</div>
-<div class="hueco"><strong>Correos al día · por confirmar con Marta (pregunta 76).</strong> Más o menos, ¿cuántos correos te llegan al día en cada buzón? Es la medida de cómo trabajas hoy.</div>
-</div>
-</sc-if>
 
 <section aria-label="Qué quiere decir cada color" style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:#2F3640;padding-top:8px;border-top:1px solid #DDE1E7;align-items:center">
-<span>● Pagada: verde</span><span>◷ Por pagar: naranja</span><span>Pulsa el estado de una factura para cambiarlo. Lo haces tú, a mano.</span>
-<button class="btn btn-sec btn-s" type="button" onClick="{{ verHuecos }}">{{ txtHuecos }}</button>
-</section>
+<span>● Pagada: verde</span><span>◷ Por pagar: naranja</span></section>
 
 <sc-if value="{{ mDet }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="La factura" style="width:720px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><div style="font-size:18px;font-weight:700">{{ d.prov }} · nº {{ d.num }}</div><span class="chip" style="background:{{ d.empBg }};color:{{ d.empC }}">{{ d.empTxt }}</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<div role="img" aria-label="El documento, de ejemplo" style="width:170px;min-height:200px;border:1px solid #9AA3AF;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box"><div style="font-size:12px;font-weight:700;color:#3D4451">PDF · 1 página</div><div style="height:8px;width:70%;background:#C9CED6"></div><div style="height:8px;width:45%;background:#DDE1E7"></div><div style="height:8px;width:90%;background:#DDE1E7"></div><div style="height:8px;width:80%;background:#DDE1E7"></div><div style="height:8px;width:40%;background:#C9CED6;align-self:flex-end"></div><div style="font-size:11px;color:#5B6370;margin-top:auto">[el original, de ejemplo]</div></div>
+<div role="img" aria-label="El documento" style="width:170px;min-height:200px;border:1px solid #9AA3AF;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box"><div style="font-size:12px;font-weight:700;color:#3D4451">PDF · 1 página</div><div style="height:8px;width:70%;background:#C9CED6"></div><div style="height:8px;width:45%;background:#DDE1E7"></div><div style="height:8px;width:90%;background:#DDE1E7"></div><div style="height:8px;width:80%;background:#DDE1E7"></div><div style="height:8px;width:40%;background:#C9CED6;align-self:flex-end"></div></div>
 <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5">
 <div>Fecha: <strong>{{ d.fecha }}</strong> · Vence: <strong>{{ d.vence }}</strong></div>
 <div>Base: <strong>{{ d.base }}</strong> · IVA: <strong>{{ d.iva }}</strong> · Total: <strong>{{ d.total }}</strong></div>

@@ -143,7 +143,7 @@ a{color:#014397}
 <sc-if value="{{ sel.tieneNota }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;padding:8px 12px;border-radius:6px;background:#FFF7E8"><span class="et" style="color:#6B3A00">{{ sel.notaEt }}</span> {{ sel.nota }}</div></sc-if>
 <sc-if value="{{ sel.tieneMat }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700;color:#014397">● {{ sel.material }}</span></sc-if>
 
-<div class="nota-oficina" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Tu nota de este día" data-ph="✎ Nota para ti (no le llega a {{ sel.nombre }})"></div>
+<div class="nota-oficina" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Tu nota de este día" data-ph="✎ Nota para ti"></div>
 
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid #DDE1E7">
 <sc-if value="{{ sel.puede }}" hint-placeholder-val="{{ true }}"><button class="btn btn-pri" type="button" onClick="{{ sel.confirmar }}">✓ {{ sel.confirmarTxt }}</button></sc-if>
@@ -169,37 +169,33 @@ a{color:#014397}
 <div style="font-size:18px;font-weight:700">Obra nueva: «Casa Pinar»</div>
 <div style="font-size:14px;color:#3D4451">La nombró Álvaro el martes 24, de 8:00 a 13:00. No está en la lista de obras.</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="tab" type="button" onClick="{{ verAlta }}" style="{{ stAlta }}">Es nueva: darla de alta</button><button class="tab" type="button" onClick="{{ verEs }}" style="{{ stEs }}">Es una que ya existe</button></div>
-<sc-if value="{{ oAlta }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo" style="grid-column:1 / -1">Nombre de la obra<input type="text" value="Casa Pinar"><span style="font-weight:400;font-size:12px;color:#5B6370">Referencia interna: la pone el sistema al guardar (O-008)</span></label><label class="campo" style="grid-column:1 / -1">Cliente<input type="text" placeholder="Nombre del cliente"></label></div></sc-if>
-<sc-if value="{{ oEs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><label class="campo">Buscar una obra<input type="text" placeholder="Escribe parte del nombre"></label><div class="et" style="color:#3D4451">Las más parecidas</div>
+<sc-if value="{{ oAlta }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo" style="grid-column:1 / -1">Nombre de la obra<input type="text" value="Casa Pinar"></label><label class="campo" style="grid-column:1 / -1">Cliente<input type="text" placeholder="Nombre del cliente"></label></div></sc-if>
+<sc-if value="{{ oEs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><label class="campo"><input type="text" placeholder="Buscar una obra"></label><div class="et" style="color:#3D4451">Las más parecidas</div>
 <sc-for list="{{ opcNueva }}" as="o" hint-placeholder-count="3"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">· {{ o.ref }}</span></button></sc-for>
 <label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:20px;height:20px"> Recordar «Casa Pinar» como nombre de esta obra</label></div></sc-if>
-<div style="font-size:13px;color:#3D4451">Al guardar, las horas de Álvaro en esta obra se pueden confirmar.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarObra }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mDudosa }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Elegir la obra">
 <div style="font-size:18px;font-weight:700">¿Qué obra es «el piso»?</div>
 <div style="font-size:14px;color:#3D4451">Lo dijo Raúl para el martes 24, de 8:30 a 12:00.</div>
-<label class="campo">Buscar una obra<input type="text" placeholder="Escribe parte del nombre"></label>
+<label class="campo"><input type="text" placeholder="Buscar una obra"></label>
 <div class="et" style="color:#3D4451">Las más parecidas</div>
 <sc-for list="{{ opcDudosa }}" as="o" hint-placeholder-count="2"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">· {{ o.ref }}</span><span style="font-weight:400;color:#3D4451">{{ o.nota }}</span></button></sc-for>
 <label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:20px;height:20px"> Recordar «el piso» como nombre de esta obra</label>
-<div style="font-size:13px;color:#3D4451">Quita la marca si es un nombre vago o un error: «el piso» puede valer para dos obras.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarDudosa }}">✓ Poner esta obra</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mCorregir }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="{{ sel.corregirTxt }}">
 <div><span style="font-size:18px;font-weight:700">{{ sel.corregirTxt }} · </span><span style="font-size:20px;font-weight:700;color:#1A1D21">{{ sel.nombre }}</span><span style="font-size:14px;font-weight:400;color:#4A515C"> · martes 24</span></div>
 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"><label class="campo">Entrada<input type="text" value="{{ sel.cEnt }}"></label><label class="campo">Salida<input type="text" value="{{ sel.cSal }}"></label><label class="campo">Obra<input type="text" value="{{ sel.cObra }}"></label><label class="campo">Con quién<input type="text" value="{{ sel.cCon }}"></label></div>
-<div style="font-size:13px;color:#3D4451">{{ sel.cAviso }}</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mPreguntar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Preguntar a {{ sel.nombre }}">
 <div style="font-size:18px;font-weight:700">Preguntar a {{ sel.nombre }}, por Telegram</div>
 <div class="et" style="color:#014397">PREGUNTA DE LA OFICINA (Marta)</div>
-<label class="campo">Puedes cambiarla antes de enviarla<textarea rows="3">{{ sel.borrador }}</textarea></label>
-<div style="font-size:13px;color:#3D4451">Lo que conteste saldrá en el día de {{ sel.nombre }}.</div>
+<label class="campo">Mensaje<textarea rows="3">{{ sel.borrador }}</textarea></label>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">Enviar a {{ sel.nombre }}</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
@@ -216,24 +212,21 @@ a{color:#014397}
 <div style="display:flex;align-items:center;justify-content:space-between"><button class="btn btn-sec mini" type="button" aria-label="Mes anterior">‹</button><strong style="font-size:15px">Noviembre 2026</strong><button class="btn btn-sec mini" type="button" aria-label="Mes siguiente">›</button></div>
 <div class="cal" style="font-size:12px;font-weight:700;color:#3D4451;text-align:center"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
 <div class="cal"><sc-for list="{{ aCalDias }}" as="c" hint-placeholder-count="36"><button class="cal-d" type="button" onClick="{{ c.elegir }}" aria-label="{{ c.label }}" aria-pressed="{{ c.sel }}" style="background:{{ c.bg }};color:{{ c.color }};border-color:{{ c.borde }};font-weight:{{ c.peso }};visibility:{{ c.vis }}">{{ c.n }}</button></sc-for></div>
-<div style="font-size:12px;color:#3D4451">Con recuadro, hoy (miércoles 25). En azul, el día elegido.</div>
 </div>
 </sc-if>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="campo">Desde<input type="text" value="{{ aDesde }}" onChange="{{ setDesde }}"></label><label class="campo">Hasta<input type="text" value="{{ aHasta }}" onChange="{{ setHasta }}"></label></div>
-<label class="campo">Obra<input type="text" placeholder="Busca la obra por su nombre o su referencia"></label>
+<label class="campo"><input type="text" placeholder="Buscar la obra"></label>
 <sc-if value="{{ aHayRec }}" hint-placeholder-val="{{ true }}">
 <div class="et" style="color:#3D4451">Obras de {{ aNombre }} en los últimos 7 días</div>
 <sc-for list="{{ aRec }}" as="o" hint-placeholder-count="2"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">{{ o.refTxt }}</span><span style="font-weight:400;color:#3D4451"> · {{ o.cuando }}</span></button></sc-for>
 </sc-if>
-<sc-if value="{{ aSinRec }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">No tiene obras en los últimos 7 días: búscala por su nombre.</div></sc-if>
+<sc-if value="{{ aSinRec }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">No tiene obras en los últimos 7 días.</div></sc-if>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-radius:10px;background:#F2F5FA">
-<div><div class="et" style="color:#3D4451">Total</div><div class="cifra">{{ aTotalTxt }}</div><div style="font-size:12px;color:#3D4451">sale de desde y hasta</div></div>
-<div><div class="et" style="color:#3D4451">Normales</div><div class="cifra">{{ aNormTxt }}</div><div style="font-size:12px;color:#3D4451">el total menos la extra</div></div>
-<label class="campo" style="color:#014397">Extra (la escribes tú)<input type="text" inputmode="decimal" value="{{ aExtra }}" onChange="{{ setExtra }}" style="font-size:20px;font-weight:700;max-width:110px;border-color:{{ aExtraBorde }}"></label>
+<div><div class="et" style="color:#3D4451">Total</div><div class="cifra">{{ aTotalTxt }}</div></div>
+<div><div class="et" style="color:#3D4451">Normales</div><div class="cifra">{{ aNormTxt }}</div></div>
+<label class="campo" style="color:#014397">Extra<input type="text" inputmode="decimal" value="{{ aExtra }}" onChange="{{ setExtra }}" style="font-size:20px;font-weight:700;max-width:110px;border-color:{{ aExtraBorde }}"></label>
 </div>
 <sc-if value="{{ aMal }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display:flex;gap:8px;font-size:14px;font-weight:700;padding:8px 12px;border-radius:8px;background:#FDECEA;color:#9B1C1C"><span aria-hidden="true">⚠</span><span>{{ aMalTxt }}</span></div></sc-if>
-<div style="font-size:13px;color:#3D4451;line-height:1.5">De 8:00 a 16:00 son 8 h: con extra 0, 8 normales; si escribes 1 en extra, 7 normales y 1 extra.</div>
-<div style="font-size:13px;color:#3D4451;line-height:1.5">Lo que anotas tú manda: no se recalcula y este día no resta de la extra de la semana. Entra ya confirmado; si pisa otras horas de ese día, queda pendiente y te dice por qué.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarAnotar }}" style="opacity:{{ aOp }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 </div>

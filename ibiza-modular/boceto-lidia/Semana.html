@@ -66,7 +66,7 @@ a{color:#014397}
 <sc-if value="{{ altaPend }}" hint-placeholder-val="{{ true }}">
 <section aria-label="Alta pendiente" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:#FDECEA">
 <div style="font-size:17px;font-weight:700;color:#9B1C1C">⚠ Alta pendiente: «Jorge»</div>
-<div style="font-size:15px">Raúl mandó el lunes 23, a las 18:10, horas de «Jorge», que no está dado de alta. No se anotaron: al darlo de alta, anótalas tú o pide a Raúl que las vuelva a mandar.</div>
+<div style="font-size:15px">Raúl mandó el lunes 23, a las 18:10, horas de «Jorge», que no está dado de alta. No se anotaron.</div>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="btn btn-pri" type="button" onClick="{{ darAlta }}">Darlo de alta</button><button class="btn btn-sec" type="button" onClick="{{ rechazarAlta }}">No es un trabajador nuestro</button><a class="btn btn-sec" href="#">Ver el mensaje (texto del lunes 23, 18:10)</a></div>
 </section>
 </sc-if>
@@ -93,9 +93,9 @@ a{color:#014397}
 <sc-if value="{{ p.hayIr }}" hint-placeholder-val="{{ false }}"><a class="btn btn-pri" href="{{ p.irHref }}">{{ p.irTxt }} ›</a></sc-if>
 </div>
 
-<sc-if value="{{ p.salio }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#3D4451">{{ p.genTxt }}</div></sc-if>
+<sc-if value="{{ p.salio }}" hint-placeholder-val="{{ true }}"></sc-if>
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px"><span style="font-weight:700">Registro de entrada y salida de {{ p.nombre }}, para firmar cada día:</span><span>noviembre</span><a class="btn btn-sec" href="#">Abrir</a><a class="btn btn-sec" href="#" download="">↓ Descargar</a><span style="color:#3D4451">El de diciembre se genera el lunes 30.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px"><span style="font-weight:700">Registro de entrada y salida de {{ p.nombre }}, para firmar cada día:</span><span>noviembre</span><a class="btn btn-sec" href="#">Abrir</a><a class="btn btn-sec" href="#" download="">↓ Descargar</a></div>
 
 <sc-if value="{{ esEvaristo }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:14px">
@@ -143,12 +143,12 @@ a{color:#014397}
 <section aria-label="Faltas de Iván en la semana" style="display:flex;flex-direction:column;gap:10px">
 <h3 style="margin:0;font-size:17px">Faltas de la semana</h3>
 <div style="display:flex;flex-direction:column;gap:12px;padding:14px 16px;border-radius:12px;background:#EEF0F3">
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><strong style="font-size:16px">Jueves 19</strong><span style="font-size:15px">Falta todo el día · 0 h</span><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:#E7F3EA;color:#1B5E2F">✓ Falta aceptada</span><span style="font-size:13px;color:#3D4451">Un día sin horas no resta de la extra.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><strong style="font-size:16px">Jueves 19</strong><span style="font-size:15px">Falta todo el día · 0 h</span><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:#E7F3EA;color:#1B5E2F">✓ Falta aceptada</span></div>
 <div role="group" aria-label="Motivo de la falta" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span class="et" style="min-width:110px">Motivo</span>
 <sc-for list="{{ fMotivos }}" as="m" hint-placeholder-count="2"><button class="btn" type="button" aria-pressed="{{ m.sel }}" onClick="{{ m.elegir }}" style="background:{{ m.bg }};color:{{ m.c }};border:2px solid #014397"><span aria-hidden="true">{{ m.marca }}</span>{{ m.t }}</button></sc-for>
 </div>
-<sc-if value="{{ fMedico }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#3D4451;line-height:1.5">Se guarda y se ve solo la palabra «Médico», sin ningún detalle.</div></sc-if>
-<sc-if value="{{ fOtro }}" hint-placeholder-val="{{ false }}"><label class="campo">Motivo (si es médico, elige «Médico» y no lo escribas)<input type="text" value="{{ fOtroTxt }}" onChange="{{ setFOtro }}"></label></sc-if>
+<sc-if value="{{ fMedico }}" hint-placeholder-val="{{ true }}"></sc-if>
+<sc-if value="{{ fOtro }}" hint-placeholder-val="{{ false }}"><label class="campo">Motivo<input type="text" value="{{ fOtroTxt }}" onChange="{{ setFOtro }}"></label></sc-if>
 <div role="group" aria-label="¿Está justificada?" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px"><span class="et" style="min-width:110px">¿Justificada?</span>
 <sc-for list="{{ fJust }}" as="j" hint-placeholder-count="3"><button class="btn" type="button" aria-pressed="{{ j.sel }}" onClick="{{ j.elegir }}" style="background:{{ j.bg }};color:{{ j.c }};border:2px solid {{ j.b }}"><span aria-hidden="true">{{ j.marca }}</span>{{ j.t }}</button></sc-for>
 </div>
@@ -179,7 +179,6 @@ a{color:#014397}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:12px;border:2px solid #9B1C1C;background:#FFFFFF;font-size:15px">
 <strong>Semana del 9 al 15</strong><span style="font-weight:700;color:#9B1C1C">en negativo: −4 h</span><span style="color:#3D4451">(martes 10 y jueves 12, 6 h cada día)</span><span>· compensado 1,5 h en la semana del 16 al 22</span><span style="display:inline-flex;padding:3px 9px;border-radius:8px;font-size:13px;font-weight:700;background:#FDECEA;color:#9B1C1C">sin compensar: 2,5 h</span>
 </div>
-<div style="font-size:13px;color:#3D4451;line-height:1.5">La hoja que firma Gael no cambia.</div>
 </section>
 </sc-if>
 
@@ -203,24 +202,21 @@ a{color:#014397}
 <div style="display:flex;align-items:center;justify-content:space-between"><button class="btn btn-sec mini" type="button" aria-label="Mes anterior">‹</button><strong style="font-size:15px">Noviembre 2026</strong><button class="btn btn-sec mini" type="button" aria-label="Mes siguiente">›</button></div>
 <div class="cal" style="font-size:12px;font-weight:700;color:#3D4451;text-align:center"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
 <div class="cal"><sc-for list="{{ aCalDias }}" as="c" hint-placeholder-count="36"><button class="cal-d" type="button" onClick="{{ c.elegir }}" aria-label="{{ c.label }}" aria-pressed="{{ c.sel }}" style="background:{{ c.bg }};color:{{ c.color }};border-color:{{ c.borde }};font-weight:{{ c.peso }};visibility:{{ c.vis }}">{{ c.n }}</button></sc-for></div>
-<div style="font-size:12px;color:#3D4451">Con recuadro, hoy (miércoles 25). En azul, el día elegido.</div>
 </div>
 </sc-if>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label class="campo">Desde<input type="text" value="{{ aDesde }}" onChange="{{ setDesde }}"></label><label class="campo">Hasta<input type="text" value="{{ aHasta }}" onChange="{{ setHasta }}"></label></div>
-<label class="campo">Obra<input type="text" placeholder="Busca la obra por su nombre o su referencia"></label>
+<label class="campo"><input type="text" placeholder="Buscar la obra"></label>
 <sc-if value="{{ aHayRec }}" hint-placeholder-val="{{ true }}">
 <div class="et" style="color:#3D4451">Obras de {{ aNombre }} en los últimos 7 días</div>
 <sc-for list="{{ aRec }}" as="o" hint-placeholder-count="2"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">{{ o.refTxt }}</span><span style="font-weight:400;color:#3D4451"> · {{ o.cuando }}</span></button></sc-for>
 </sc-if>
-<sc-if value="{{ aSinRec }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">No tiene obras en los últimos 7 días: búscala por su nombre.</div></sc-if>
+<sc-if value="{{ aSinRec }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">No tiene obras en los últimos 7 días.</div></sc-if>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;border-radius:10px;background:#F2F5FA">
-<div><div class="et" style="color:#3D4451">Total</div><div class="cifra">{{ aTotalTxt }}</div><div style="font-size:12px;color:#3D4451">sale de desde y hasta</div></div>
-<div><div class="et" style="color:#3D4451">Normales</div><div class="cifra">{{ aNormTxt }}</div><div style="font-size:12px;color:#3D4451">el total menos la extra</div></div>
-<label class="campo" style="color:#014397">Extra (la escribes tú)<input type="text" inputmode="decimal" value="{{ aExtra }}" onChange="{{ setExtra }}" style="font-size:20px;font-weight:700;max-width:110px;border-color:{{ aExtraBorde }}"></label>
+<div><div class="et" style="color:#3D4451">Total</div><div class="cifra">{{ aTotalTxt }}</div></div>
+<div><div class="et" style="color:#3D4451">Normales</div><div class="cifra">{{ aNormTxt }}</div></div>
+<label class="campo" style="color:#014397">Extra<input type="text" inputmode="decimal" value="{{ aExtra }}" onChange="{{ setExtra }}" style="font-size:20px;font-weight:700;max-width:110px;border-color:{{ aExtraBorde }}"></label>
 </div>
 <sc-if value="{{ aMal }}" hint-placeholder-val="{{ false }}"><div role="alert" style="display:flex;gap:8px;font-size:14px;font-weight:700;padding:8px 12px;border-radius:8px;background:#FDECEA;color:#9B1C1C"><span aria-hidden="true">⚠</span><span>{{ aMalTxt }}</span></div></sc-if>
-<div style="font-size:13px;color:#3D4451;line-height:1.5">De 8:00 a 16:00 son 8 h: con extra 0, 8 normales; si escribes 1 en extra, 7 normales y 1 extra.</div>
-<div style="font-size:13px;color:#3D4451;line-height:1.5">Lo que anotas tú manda: no se recalcula y este día no resta de la extra de la semana. Entra ya confirmado; si pisa otras horas de ese día, queda pendiente y te dice por qué.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarAnotar }}" style="opacity:{{ aOp }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 </div>

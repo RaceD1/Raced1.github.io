@@ -38,7 +38,6 @@ a{color:#014397}
 .nota-oficina:empty::before{content:attr(data-ph);color:#7A818C}
 .et{font-size:13px;font-weight:700}
 .btn-s{min-height:34px;padding:0 10px;font-size:13px}
-.hueco{border:2px dashed #5B6370;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;color:#2F3640;background:#FBFBFC}
 .chip{display:inline-flex;align-items:center;font-size:13px;font-weight:700;padding:4px 10px;border-radius:14px;box-sizing:border-box}
 .fila{display:grid;grid-template-columns:minmax(180px,1.6fr) 110px 100px 100px 110px 150px 130px 150px 70px;align-items:center;gap:0 10px;padding:8px 10px;border-bottom:1px solid #DDE1E7;font-size:14px}
 </style>
@@ -57,7 +56,6 @@ a{color:#014397}
 <main style="max-width:1366px;margin:0 auto;padding:16px 20px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px">
-<h1 style="margin:0;font-size:22px">Facturas de compra</h1>
 <div style="flex:1 1 auto"></div>
 <nav aria-label="Facturas" style="display:flex;flex-wrap:wrap;gap:8px">
 <a class="tab" href="Facturas.html" aria-current="page" style="background:#014397;color:#FFFFFF;border:2px solid #014397;text-decoration:none">◷ Por confirmar <span class="n">{{ nPor }}</span></a>
@@ -66,16 +64,12 @@ a{color:#014397}
 </nav>
 </div>
 
-<p style="margin:0;font-size:15px">Lo que ha llegado por los tres correos y por la carpeta, y las fotos que tú pasas desde Material. Nada cuenta hasta que lo confirmas.</p>
 
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
 <span class="et" style="color:#3D4451">Empresa</span>
 <sc-for list="{{ fEmp }}" as="e" hint-placeholder-count="5"><button class="tab" type="button" aria-pressed="{{ e.on }}" onClick="{{ e.elegir }}" style="{{ e.st }}">{{ e.n }} <span style="font-weight:400;font-size:13px">{{ e.cuenta }}</span></button></sc-for>
 </div>
 
-<sc-if value="{{ huecos }}" hint-placeholder-val="{{ true }}">
-<div class="hueco"><strong>Qué se lee de cada factura · por confirmar con Marta (pregunta 69).</strong> Esto es lo que ya se lee de cada factura: proveedor, NIF, número, fecha, vencimiento, base, IVA, total, empresa y tipo. ¿Te falta algún campo para pasarla a Factusol? ¿Necesitas también las líneas, artículo por artículo? Si las necesitas, cada tarjeta lleva una tabla más.</div>
-</sc-if>
 
 <div style="display:flex;flex-direction:column;gap:14px">
 <sc-for list="{{ cards }}" as="f" hint-placeholder-count="6">
@@ -97,15 +91,14 @@ a{color:#014397}
 <sc-if value="{{ f.abierta }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <div style="display:flex;flex-direction:column;gap:8px;width:170px">
-<div role="img" aria-label="El documento, de ejemplo" style="min-height:190px;border:1px solid #9AA3AF;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box">
+<div role="img" aria-label="El documento" style="min-height:190px;border:1px solid #9AA3AF;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:10px;display:flex;flex-direction:column;gap:7px;box-sizing:border-box">
 <div style="font-size:12px;font-weight:700;color:#3D4451">{{ f.doc }}</div>
 <div style="height:8px;width:70%;background:#C9CED6"></div><div style="height:8px;width:45%;background:#DDE1E7"></div><div style="height:8px;width:90%;background:#DDE1E7"></div><div style="height:8px;width:80%;background:#DDE1E7"></div><div style="height:8px;width:85%;background:#DDE1E7"></div><div style="height:8px;width:40%;background:#C9CED6;align-self:flex-end"></div>
-<div style="font-size:11px;color:#5B6370;margin-top:auto">[el documento, de ejemplo]</div>
 </div>
 <button class="btn btn-sec btn-s" type="button" onClick="{{ f.abrirOrig }}">Abrir el original</button>
 </div>
 <div style="flex:1 1 560px;display:flex;flex-direction:column;gap:10px">
-<div class="et" style="color:#3D4451">Lo que se ha leído · copia cada dato con su botón y pégalo en Factusol</div>
+<div class="et" style="color:#3D4451">Lo que se ha leído</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px">
 <sc-for list="{{ f.campos }}" as="c" hint-placeholder-count="9">
 <div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border:2px solid {{ c.borde }};border-radius:8px;background:{{ c.bg }}">
@@ -114,12 +107,12 @@ a{color:#014397}
 </div>
 </sc-for>
 </div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><button class="btn btn-sec btn-s" type="button" onClick="{{ f.copiarTodo }}">{{ f.btnTodo }}</button><span style="font-size:13px;color:#3D4451">Copia proveedor, NIF, número, fecha, base, IVA y total, en ese orden.</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><button class="btn btn-sec btn-s" type="button" onClick="{{ f.copiarTodo }}">{{ f.btnTodo }}</button></div>
 <div style="font-size:14px;line-height:1.6"><strong>Llegó por:</strong>
 <sc-for list="{{ f.origenes }}" as="o" hint-placeholder-count="1"><div>· {{ o.t }}</div></sc-for></div>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:#F2F5FA;font-size:14px"><span style="flex:1 1 360px"><strong>Al confirmar, el documento va a:</strong> {{ f.carpTxt }}</span><sc-if value="{{ f.carpBtn }}" hint-placeholder-val="{{ true }}"><button class="btn btn-sec btn-s" type="button" onClick="{{ f.abrirCarp }}">{{ f.carpBtnTxt }}</button></sc-if></div>
-<sc-if value="{{ f.hayCorr }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#014397;font-weight:700">✎ Lo que has corregido tú queda guardado con el valor de antes, tu nombre y la hora.</div></sc-if>
-<sc-if value="{{ f.esAmazon }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#3D4451">Amazon va en tres grupos, como los tienes tú: sueltas (España), INTRA COM (Unión Europea) y EXTRA COM (fuera).</div></sc-if>
+<sc-if value="{{ f.hayCorr }}" hint-placeholder-val="{{ false }}"></sc-if>
+<sc-if value="{{ f.esAmazon }}" hint-placeholder-val="{{ false }}"></sc-if>
 <sc-if value="{{ f.hayFalta }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:700;color:#9B1C1C">{{ f.falta }}</div></sc-if>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:6px;border-top:1px solid #DDE1E7">
 <button class="btn btn-pri" type="button" onClick="{{ f.confirmar }}" style="{{ f.stConf }}">✓ Confirmar</button>
@@ -129,7 +122,6 @@ a{color:#014397}
 <button class="btn btn-sec" type="button" onClick="{{ f.releer }}">Volver a leer</button>
 <button class="btn btn-sec" type="button" onClick="{{ f.descartar }}" style="color:#9B1C1C;border-color:#9B1C1C">Descartar</button>
 </div>
-<div style="font-size:13px;color:#3D4451">Cuando esté confirmada, la marcas pagada o por pagar desde «Confirmadas».</div>
 </div>
 </div>
 </sc-if>
@@ -139,24 +131,12 @@ a{color:#014397}
 
 <sc-if value="{{ vacio }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">No hay facturas de esta empresa por confirmar.</div></sc-if>
 
-<sc-if value="{{ huecos }}" hint-placeholder-val="{{ true }}">
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
-<div class="hueco"><strong>Las de Amazon · por confirmar con Marta (pregunta 73).</strong> Las facturas de Amazon, ¿cada cuánto las bajarías a la carpeta: cada semana o una vez al mes? Las de papel que llegan a la oficina las escaneas y entran por la misma carpeta, como las demás.</div>
-<div class="hueco"><strong>Abonos y rectificativas · por confirmar con Marta (pregunta 75).</strong> Los abonos entran como un documento propio, junto a las facturas de su proveedor y sin ligar a la factura que corrigen. En Factusol, ¿un abono lo ligas a la factura que corrige o va suelto?</div>
-<div class="hueco"><strong>Facturas que no llegan · por confirmar con Marta (pregunta 77).</strong> Cuando una factura no llega, ¿cómo te das cuenta hoy de que falta?</div>
-</div>
-</sc-if>
 
-<section aria-label="Avisos posibles" style="font-size:13px;color:#2F3640;padding-top:8px;border-top:1px solid #DDE1E7;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center">
-<span>⚠ Una factura puede venir con: tipo no claro · ilegible · empresa por confirmar · posible repetida · mismo número con otro importe · NIF no válido · sin grupo de Amazon.</span>
-<span>La empresa sale del documento, no del buzón.</span>
-<button class="btn btn-sec btn-s" type="button" onClick="{{ verHuecos }}">{{ txtHuecos }}</button>
-</section>
 
 <sc-if value="{{ mConfirmar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Confirmar la factura">
 <div style="font-size:18px;font-weight:700">Confirmar la factura de {{ mm.prov }} · nº {{ mm.num }}</div>
-<sc-if value="{{ mm.hayAvisos }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 10px;border:2px solid #9B1C1C;border-radius:8px;font-size:14px;color:#7A1414">Todavía tiene un aviso: <sc-for list="{{ mm.avisos }}" as="a" hint-placeholder-count="1"><strong>{{ a.t }}</strong> </sc-for>. Si la confirmas, la das por buena tal como está.</div></sc-if>
-<div style="font-size:14px;line-height:1.6">Queda confirmada con tu nombre y la hora, y pasa a «Confirmadas».<br>El documento va a: {{ mm.carpTxt }}.<br>Los datos los copias tú a Factusol, con sus botones.</div>
+<sc-if value="{{ mm.hayAvisos }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 10px;border:2px solid #9B1C1C;border-radius:8px;font-size:14px;color:#7A1414">Todavía tiene un aviso: <sc-for list="{{ mm.avisos }}" as="a" hint-placeholder-count="1"><strong>{{ a.t }}</strong> </sc-for>.</div></sc-if>
+<div style="font-size:14px;line-height:1.6">El documento va a: {{ mm.carpTxt }}.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ hacerConfirmar }}">✓ Confirmar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
@@ -167,26 +147,23 @@ a{color:#014397}
 <div style="font-size:14px">Leído: <strong>{{ valAntes }}</strong></div>
 <sc-if value="{{ cTexto }}" hint-placeholder-val="{{ true }}"><label class="campo">Valor correcto<input type="text" value="{{ cVal }}" onChange="{{ setCVal }}"></label></sc-if>
 <sc-if value="{{ cOpciones }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><div class="et" style="color:#3D4451">Valor correcto</div><sc-for list="{{ cOpc }}" as="o" hint-placeholder-count="3"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.t }}</button></sc-for></div></sc-if>
-<div style="font-size:13px;color:#3D4451">Queda guardado el valor de antes, tu nombre y la hora.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarCorr }}" style="{{ stGuardar }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mJuntar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Juntar con otra">
 <div style="font-size:18px;font-weight:700">Juntar con otra · {{ mm.prov }} · nº {{ mm.num }}</div>
-<div style="font-size:14px;color:#3D4451">Si son la misma factura, queda una sola con los dos orígenes. No se pierde ningún documento y se puede deshacer.</div>
 <sc-for list="{{ juntarOpc }}" as="o" hint-placeholder-count="4"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }};text-align:left">{{ o.marca }} {{ o.t }}</button></sc-for>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ hacerJuntar }}" style="{{ stJuntar }}">Juntar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mSeparar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Separar">
 <div style="font-size:18px;font-weight:700">Separar los dos orígenes · {{ mm.prov }} · nº {{ mm.num }}</div>
-<div style="font-size:14px;line-height:1.6">El sistema vio que el correo y la carpeta traían la misma factura. Si no lo es, se separan: cada origen vuelve a ser una factura con sus campos. Se puede deshacer.</div>
+<div style="font-size:14px;line-height:1.6">El correo y la carpeta traían la misma factura.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ hacerSeparar }}">Separar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mDescartar }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Descartar">
 <div style="font-size:18px;font-weight:700">Descartar · {{ mm.prov }} · nº {{ mm.num }}</div>
-<div style="font-size:14px;color:#3D4451">No se borra nada: queda en «No son facturas», con tu motivo, y la puedes recuperar.</div>
 <div class="et" style="color:#3D4451">Motivo</div>
 <sc-for list="{{ motDesc }}" as="o" hint-placeholder-count="5"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.t }}</button></sc-for>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ hacerDescartar }}" style="{{ stDesc }}">Descartar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
@@ -194,23 +171,20 @@ a{color:#014397}
 
 <sc-if value="{{ mReleer }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Volver a leer">
 <div style="font-size:18px;font-weight:700">Volver a leer · {{ mm.prov }} · nº {{ mm.num }}</div>
-<div style="font-size:14px;line-height:1.6">El sistema vuelve a traer el original (del correo o de la carpeta) y lo lee otra vez. Si el original ya no está, te lo dice y lo buscas tú.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ hacerReleer }}">Volver a leer</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mCarpeta }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="Elegir carpeta">
 <div style="font-size:18px;font-weight:700">{{ mm.carpTitulo }}</div>
-<div style="font-size:14px;color:#3D4451">{{ mm.carpAyuda }}</div>
 <sc-for list="{{ carpOpc }}" as="o" hint-placeholder-count="4"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }};text-align:left">{{ o.marca }} {{ o.t }}</button></sc-for>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cerrar</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ mOriginal }}" hint-placeholder-val="{{ false }}"><div class="velo"><div class="modal" role="dialog" aria-label="El original" style="width:760px;background:#EEF0F3">
 <div style="background:#FFFFFF;border:1px solid #C9CED6;padding:26px 30px;display:flex;flex-direction:column;gap:10px;min-height:360px">
-<div style="font-size:12px;font-weight:700;color:#3D4451">{{ mm.doc }} · el original, tal como llegó (de ejemplo)</div>
+<div style="font-size:12px;font-weight:700;color:#3D4451">{{ mm.doc }} · el original, tal como llegó</div>
 <div style="font-size:20px;font-weight:700">{{ mm.prov }}</div>
 <div style="height:10px;width:60%;background:#C9CED6"></div><div style="height:10px;width:40%;background:#DDE1E7"></div><div style="height:10px;width:85%;background:#DDE1E7"></div><div style="height:10px;width:75%;background:#DDE1E7"></div><div style="height:10px;width:80%;background:#DDE1E7"></div><div style="height:10px;width:30%;background:#C9CED6;align-self:flex-end"></div>
-<div style="font-size:12px;color:#5B6370;margin-top:auto">[aquí se vería el PDF o la foto]</div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cerrar</button></div>
 </div></div></sc-if>

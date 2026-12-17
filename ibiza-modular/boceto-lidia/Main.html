@@ -59,7 +59,6 @@ a{color:#014397}
 <section aria-label="Ayer, persona por persona" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid #C9CED6;border-radius:12px">
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px">
 <h2 style="margin:0;font-size:18px">Ayer: te quedan {{ nQuedan }} de 9 por confirmar</h2>
-<div style="font-size:14px;color:#3D4451">Pulsa un nombre para ir a su día.</div>
 </div>
 <div style="display:flex;height:10px;border-radius:5px;overflow:hidden;border:1px solid #9AA3AF" aria-hidden="true">
 <div style="flex:{{ nHechos }};background:#1B5E2F"></div><div style="flex:{{ nQuedan }};background:#F5B04C"></div>
@@ -90,7 +89,6 @@ a{color:#014397}
 
 <section aria-label="Dónde se trabajó ayer" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid #014397;border-radius:12px">
 <h2 style="margin:0;font-size:18px">Dónde se trabajó ayer</h2>
-<div style="font-size:13px;color:#3D4451">Martes 24, según lo que mandaron al terminar la jornada.</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">
 <article style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:10px;border:2px solid #1B5E2F;background:#F7FBF8">
 <div style="font-size:17px;font-weight:700;color:#1B5E2F">Almacén Alfa <span style="font-weight:400;font-size:12px;color:#5B6370">· O-004</span></div>
@@ -107,7 +105,6 @@ a{color:#014397}
 </div>
 </section>
 
-<div style="font-size:15px;font-weight:700;color:#1B5E2F;padding:12px 16px;border-radius:12px;background:#F7FBF8">✓ Has terminado cuando ya no queda nadie de ayer por confirmar (las faltas también se aceptan) y no hay nada en Cambios ni en Por completar.</div>
 
 </main>
 
@@ -115,10 +112,9 @@ a{color:#014397}
 <div style="font-size:18px;font-weight:700">Obra nueva: «Casa Pinar»</div>
 <div style="font-size:14px;color:#3D4451">La nombró Álvaro el martes 24, de 8:00 a 13:00. No está en la lista de obras.</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="tab" type="button" onClick="{{ verAlta }}" style="{{ stAlta }}">Es nueva: darla de alta</button><button class="tab" type="button" onClick="{{ verEs }}" style="{{ stEs }}">Es una que ya existe</button></div>
-<sc-if value="{{ oAlta }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo" style="grid-column:1 / -1">Nombre de la obra<input type="text" value="Casa Pinar"><span style="font-weight:400;font-size:12px;color:#5B6370">Referencia interna: la pone el sistema al guardar (O-008)</span></label><label class="campo" style="grid-column:1 / -1">Cliente<input type="text" placeholder="Nombre del cliente"></label></div></sc-if>
-<sc-if value="{{ oEs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><label class="campo">Buscar una obra<input type="text" placeholder="Escribe parte del nombre"></label><div class="et" style="color:#3D4451">Las más parecidas</div>
+<sc-if value="{{ oAlta }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="campo" style="grid-column:1 / -1">Nombre de la obra<input type="text" value="Casa Pinar"></label><label class="campo" style="grid-column:1 / -1">Cliente<input type="text" placeholder="Nombre del cliente"></label></div></sc-if>
+<sc-if value="{{ oEs }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px"><label class="campo"><input type="text" placeholder="Buscar una obra"></label><div class="et" style="color:#3D4451">Las más parecidas</div>
 <sc-for list="{{ opcNueva }}" as="o" hint-placeholder-count="3"><button class="btn btn-sec" type="button" onClick="{{ o.elegir }}" style="justify-content:flex-start;background:{{ o.bg }}">{{ o.marca }} {{ o.n }} <span style="font-weight:400;font-size:12px;color:#5B6370">· {{ o.ref }}</span></button></sc-for><label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" checked style="width:20px;height:20px"> Recordar «Casa Pinar» como nombre de esta obra</label></div></sc-if>
-<div style="font-size:13px;color:#3D4451">Al guardar, las horas de Álvaro en esta obra se pueden confirmar.</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ guardarObra }}">✓ Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div></sc-if>
 </div>

@@ -65,10 +65,6 @@ a{color:#014397}
 </div>
 </sc-if>
 
-<div>
-<h1 style="margin:0;font-size:22px">⇄ Cambios</h1>
-<p style="margin:6px 0 0;font-size:15px">Un trabajador propone cambiar algo que ya habías confirmado. Mira antes y lo que propone, y acéptalo o recházalo. Lo que se rectifica antes de que lo confirmes no sale aquí: sale en Horas, ya corregido.</p>
-</div>
 
 <div>
 <div role="tablist" aria-label="Cambios" class="tabs">
@@ -105,7 +101,6 @@ a{color:#014397}
 <strong>Qué cambia:</strong>
 <span style="padding:6px 12px;border-radius:8px;background:#E6EEF8;color:#014397">salida 17:30 → 16:00</span>
 <span style="padding:6px 12px;border-radius:8px;background:#E6EEF8;color:#014397">9,5 h → 8 h</span>
-<span style="padding:6px 12px;border-radius:8px;background:#FFF4E0;color:#6B3A00">la hoja de esta semana aún no ha salido: saldrá con lo que decidas</span>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7">
@@ -125,7 +120,6 @@ a{color:#014397}
 <label class="campo">Obra<input type="text" value="Almacén Alfa"></label>
 <label class="campo">Con quién<input type="text" value="Mateo"></label>
 </div>
-<div style="font-size:14px;color:#3D4451">No se borra nada: lo de ahora queda guardado.</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">Guardar</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div>
 </sc-if>
@@ -133,7 +127,6 @@ a{color:#014397}
 <sc-if value="{{ modoRetirar }}" hint-placeholder-val="{{ false }}">
 <div class="velo"><div class="modal" role="dialog">
 <div><span style="font-size:16px;font-weight:700;color:#7A1414">¿Quitar la confirmación? · </span><span style="font-size:20px;font-weight:700;color:#1A1D21">Pablo</span><span style="font-size:14px;font-weight:400;color:#4A515C"> · martes 24 · 9,5 h</span></div>
-<div style="font-size:14px;color:#3D4451">El día vuelve a pendiente y deja de contar hasta que lo confirmes. No se borra nada.</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-peligro" type="button" onClick="{{ cerrar }}">Sí, quitarla</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">No, dejarla</button></div>
 </div></div>
 </sc-if>
@@ -167,7 +160,6 @@ a{color:#014397}
 <sc-if value="{{ modoRehacer }}" hint-placeholder-val="{{ false }}">
 <div class="velo"><div class="modal" role="dialog">
 <div style="font-size:16px;font-weight:700">¿Rehacer 8:00–16:00 en Nave Beta (8 h) para Hugo?</div>
-<div style="font-size:14px;color:#3D4451">No se borra nada: la anulación queda guardada. Lo que rehaces tú entra ya confirmado.</div>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ rehacer }}">✓ Rehacer</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div>
 </sc-if>
@@ -200,7 +192,7 @@ a{color:#014397}
 <div class="caja" style="padding:12px 0 0;border-top:1px solid #E3E7ED;border-radius:0">
 <div style="font-size:13px;font-weight:700">Nota de voz de Dani · martes 24, 19:10</div>
 <div style="margin-top:4px;font-size:12px;font-weight:700;color:#3D4451">Nota de voz · 0:15 · lo que dice:</div>
-<div style="margin-top:8px;font-size:15px;color:#3D4451;font-style:italic">[Lo que dice la nota, escrito tal cual]</div>
+<div style="margin-top:8px;font-size:15px;color:#3D4451;font-style:italic">Al final he terminado a las cuatro y media, no a las tres y media. Fueron ocho horas.</div>
 </div>
 <sc-if value="{{ pSinDecidir }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:16px;border-top:1px solid #DDE1E7">
@@ -214,7 +206,7 @@ a{color:#014397}
 <div class="velo"><div class="modal" role="dialog">
 <div style="font-size:16px;font-weight:700">Preguntar a Dani, por Telegram</div>
 <div class="et" style="color:#014397">PREGUNTA DE LA OFICINA (Marta)</div>
-<label class="campo">Puedes cambiarla antes de enviarla<textarea rows="3">¿Me puedes confirmar a qué hora terminaste el viernes 20 de noviembre en Almacén Alfa?</textarea></label>
+<label class="campo">Mensaje<textarea rows="3">¿Me puedes confirmar a qué hora terminaste el viernes 20 de noviembre en Almacén Alfa?</textarea></label>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-pri" type="button" onClick="{{ cerrar }}">Enviar a Dani</button><button class="btn btn-sec" type="button" onClick="{{ cerrar }}">Cancelar</button></div>
 </div></div>
 </sc-if>
